@@ -7,7 +7,7 @@ It asks the user for confirmation before:
 1. any access outside the project folder, even a read, by a file tool
    (Read, Edit, Write, Grep, Glob...) or by a shell command;
 2. any shell command that deletes files or discards work
-   (rm, git clean, git reset --hard, mv over an existing file,
+   (rm, git clean, git reset --hard, mv or cp over an existing file,
    a script calling os.remove...).
 
 Allowed outside the project without asking: /dev/null and the standard
@@ -134,39 +134,48 @@ def at_command_position(command, start):
     return bool(words) and words[-1] in COMMAND_PREFIXES
 
 
-def check_mv(ctx, command):
+OVERWRITE_START = re.compile(
+    r"^\s*(?:(?:" + "|".join(sorted(COMMAND_PREFIXES)) + r")\s+)*(mv|cp)(?=\s)")
+
+
+def check_overwrite(ctx, command):
+    """Ask when mv or cp would replace an existing file.
+
+    Only segments that start with mv or cp count, so code that merely
+    mentions these words (a heredoc, a string) does not ask.
+    """
     for segment in re.split(r"&&|\|\||[;|\n]", command):
-        if not re.search(r"(?<![\w.-])mv(?![\w.-])", segment):
+        found = OVERWRITE_START.match(segment)
+        if not found:
             continue
+        name = found.group(1)
         try:
             words = shlex.split(segment)
         except ValueError:
-            ask("mv may overwrite a file (command could not be parsed)")
+            ask(f"{name} may overwrite a file (command could not be parsed)")
         while words and words[0] in COMMAND_PREFIXES:
             words = words[1:]
-        if not words or words[0] != "mv":
-            continue
         options = [w for w in words[1:] if w.startswith("-")]
         args = [w for w in words[1:] if not w.startswith("-")]
         if any(o in ("-n", "--no-clobber") for o in options):
             continue
         if any(o.startswith(("-t", "--target-directory")) for o in options) or len(args) < 2:
-            ask("mv may overwrite a file")
+            ask(f"{name} may overwrite a file")
         dest = ctx.resolve(args[-1])
         if os.path.isdir(dest):
             for src in args[:-1]:
                 target = os.path.join(dest, os.path.basename(src.rstrip("/")))
                 if os.path.exists(target):
-                    ask(f"mv overwrites an existing file: {target}")
+                    ask(f"{name} overwrites an existing file: {target}")
         elif os.path.exists(dest):
-            ask(f"mv overwrites an existing file: {dest}")
+            ask(f"{name} overwrites an existing file: {dest}")
 
 
 def check_bash(ctx, command):
     for pattern, reason in DELETE_PATTERNS:
         if re.search(pattern, command):
             ask(reason)
-    check_mv(ctx, command)
+    check_overwrite(ctx, command)
     for match in PATH_RE.finditer(command):
         word = match.group(1)
         start, end = match.span(1)

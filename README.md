@@ -85,7 +85,7 @@ Ces réglages sont actifs dès aujourd'hui, dans `.claude/settings.json`. Ils en
 
 - **Lire le web est libre.** La recherche web et la lecture de pages tournent sans demande. Elles ne font que lire : aucun formulaire, aucune publication.
 - **Le travail non destructif dans le dossier du projet est libre.** Le mode de permission de Claude Code décide du reste.
-- **Supprimer demande d'abord.** `rm`, `rmdir`, `unlink` et `git clean` demandent toujours. Le script de contrôle demande aussi pour les autres façons de supprimer ou de perdre du travail : `git reset --hard`, `git checkout --`, `git restore`, `find -delete`, `mv` sur un fichier existant, un script qui appelle `os.remove`, et cas semblables.
+- **Supprimer demande d'abord.** `rm`, `rmdir`, `unlink` et `git clean` demandent toujours. Le script de contrôle demande aussi pour les autres façons de supprimer ou de perdre du travail : `git reset --hard`, `git checkout --`, `git restore`, `find -delete`, `mv` ou `cp` sur un fichier existant, un script qui appelle `os.remove`, et cas semblables.
 - **Sortir du dossier du projet demande d'abord, même pour lire.** Cela couvre les outils de fichiers et les commandes shell. Exceptions : `/dev/null` et les flux standard, les dossiers temporaires de Claude (`/tmp/claude…`), le dossier mémoire de Claude pour ce projet, et les programmes système (`/usr/bin/…`) quand ils sont lancés, pas lus.
 
 Le script de contrôle est `scripts/hooks/guard.py`. Claude Code le lance avant chaque outil de fichiers et chaque commande shell. C'est un filet, pas un mur : il lit le texte de la commande, donc un chemin construit pendant l'exécution (une variable, un script écrit avant, un `cd` dans une commande précédente) peut lui échapper.
