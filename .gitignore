@@ -1,0 +1,12 @@
+# Each person's private data: projects and personal files. Never commit them.
+projects/
+user/
+*.local.md
+
+# Working design notes, written in French with private examples. Not published.
+PLAN.md
+
+# Claude Code local settings
+.claude/settings.local.json
+
+.DS_Store
