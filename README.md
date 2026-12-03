@@ -30,7 +30,7 @@ market-analyser transforme cette expérience en un processus fixe, avec des règ
 |---|---|---|
 | 0. Accueil | Votre langue, votre niveau en marketing, notre façon de travailler ensemble | Vous et Claude |
 | 1. Fiche projet | Claude vous interroge, une question à la fois : produit, problème, pays et langue visés, stade, objectif, budget, contraintes légales, ce que vous savez déjà. Vous validez la fiche | Vous et Claude |
-| 2. Documents existants | Claude lit ce que vous avez déjà et note chaque élément avec son niveau de fiabilité. Les contradictions sont signalées | Claude |
+| 2. Documents existants | Vous déposez ce que vous avez déjà dans le dossier `inputs/` du projet. Claude le lit et note chaque élément avec son niveau de fiabilité. Les contradictions sont signalées. Vos documents ne sont jamais modifiés | Claude |
 | 3. Recherche | Des agents de recherche travaillent en parallèle, un sujet chacun : taille du marché, concurrents et substituts, clients et personas, demande, canaux, risques, tendances, prix et modèle économique. Le coût est annoncé et demande d'abord votre accord | Claude |
 | 4. Étude v1 | Une synthèse, présentée un point à la fois | Claude |
 | 5. Contestation | À tout moment, `/challenge` lance un agent indépendant qui cherche les oublis, les contradictions, les affirmations sans source et les sources tirées trop loin. Les corrections donnent la v2, la v3… | Vous décidez quand |
@@ -76,7 +76,7 @@ La liste complète sera dans `CLAUDE.md`. En bref :
 - **La session Claude principale est le guide.** Elle seule vous parle. Les agents de recherche ne peuvent pas vous poser de questions : ils renvoient leurs questions ouvertes dans leur rapport.
 - **Les agents de recherche** (`.claude/agents/`) couvrent chacun un sujet. Ils peuvent seulement chercher sur le web, lire, et écrire leur propre brouillon. Ils ne peuvent pas lancer d'autres agents.
 - **Un seul rédacteur par fichier.** Les agents écrivent seulement leur brouillon. La session principale fusionne les brouillons dans les dossiers du projet.
-- **Les hooks** sont de petits programmes que Claude Code lance automatiquement. Ils notent chaque recherche web et chaque page lue, bloquent les écritures hors du projet actif, rappellent le projet actif au début de chaque session, et refusent de commiter les fichiers privés.
+- **Les hooks** sont de petits programmes que Claude Code lance automatiquement. Ils notent chaque recherche web et chaque page lue, bloquent les écritures hors du projet actif et dans `inputs/`, rappellent le projet actif au début de chaque session, et refusent de commiter les fichiers privés.
 - **Un script de vérification** bloque une version ou un rapport si une section obligatoire est vide, si une ligne n'a pas de niveau de fiabilité, si une ligne sourcée n'a pas de lien ou de citation, ou si un chiffre n'a pas de devise ou d'année.
 
 ## Permissions (déjà en place)
@@ -96,7 +96,7 @@ Le script de contrôle est `scripts/hooks/guard.py`. Claude Code le lance avant 
 
 | Partagé (ce dépôt) | Privé (jamais commité) |
 |---|---|
-| `CLAUDE.md`, `README.md` | `projects/<projet>/` : un dossier par projet |
+| `CLAUDE.md`, `README.md` | `projects/<projet>/` : un dossier par projet, dont `inputs/` pour vos documents |
 | `.claude/agents/`, `.claude/skills/`, `.claude/settings.json` | `projects/.active` : le projet actif |
 | `templates/` : modèles de fichiers avec champs obligatoires | `user/glossaire.md` : les mots déjà expliqués |
 | `knowledge/` : méthode, liste de contrôle, grilles d'analyse, leçons anonymisées, règles publicitaires par réseau (datées) | |
