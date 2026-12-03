@@ -8,13 +8,19 @@
       "Bash(rm *)",
       "Bash(rmdir *)",
       "Bash(unlink *)",
-      "Bash(git clean *)"
+      "Bash(git clean *)",
+      "mcp__claude-in-chrome__javascript_tool"
+    ],
+    "deny": [
+      "mcp__claude-in-chrome__form_input",
+      "mcp__claude-in-chrome__file_upload",
+      "mcp__claude-in-chrome__upload_image"
     ]
   },
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|Read|Edit|MultiEdit|Write|NotebookEdit|Grep|Glob",
+        "matcher": "Bash|Read|Edit|MultiEdit|Write|NotebookEdit|Grep|Glob|mcp__claude-in-chrome__browser_batch",
         "hooks": [
           {
             "type": "command",

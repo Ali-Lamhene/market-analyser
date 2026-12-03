@@ -8,7 +8,10 @@ It asks the user for confirmation before:
    (Read, Edit, Write, Grep, Glob...) or by a shell command;
 2. any shell command that deletes files or discards work
    (rm, git clean, git reset --hard, mv or cp over an existing file,
-   a script calling os.remove...).
+   a script calling os.remove...);
+3. a browser batch (several Claude in Chrome actions in one call) that
+   runs code in the page. A batch that fills a form or uploads a file
+   is refused, as these actions are refused when called alone.
 
 Allowed outside the project without asking: /dev/null and the standard
 streams, Claude's own temporary folders (/tmp/claude...), Claude's memory
@@ -69,15 +72,38 @@ DELETE_PATTERNS = [
 ]
 
 
-def ask(reason):
+BROWSER_BATCH = "mcp__claude-in-chrome__browser_batch"
+# Browser actions that send data to a site. Also denied in .claude/settings.json.
+BROWSER_DENIED = {"form_input", "file_upload", "upload_image"}
+BROWSER_ASK = {"javascript_tool"}
+
+
+def decide(decision, reason):
     print(json.dumps({
         "hookSpecificOutput": {
             "hookEventName": "PreToolUse",
-            "permissionDecision": "ask",
+            "permissionDecision": decision,
             "permissionDecisionReason": "guard.py: " + reason,
         }
     }))
     sys.exit(0)
+
+
+def ask(reason):
+    decide("ask", reason)
+
+
+def check_browser_batch(tool_input):
+    """A batch runs several browser actions in one call. Apply the same
+    rules to each action as to the action called alone."""
+    names = [str(item.get("name", "")).split("__")[-1]
+             for item in tool_input.get("actions") or [] if isinstance(item, dict)]
+    denied = sorted(set(names) & BROWSER_DENIED)
+    if denied:
+        decide("deny", "browser batch contains a forbidden action: " + ", ".join(denied))
+    asked = sorted(set(names) & BROWSER_ASK)
+    if asked:
+        ask("browser batch runs code in the page: " + ", ".join(asked))
 
 
 def inside(path, base):
@@ -198,6 +224,8 @@ def main():
         tool_input = data.get("tool_input") or {}
         if tool == "Bash":
             check_bash(ctx, tool_input.get("command", ""))
+        elif tool == BROWSER_BATCH:
+            check_browser_batch(tool_input)
         else:
             check_file_tool(ctx, tool, tool_input)
     except SystemExit:

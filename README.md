@@ -88,6 +88,8 @@ Ces réglages sont actifs dès aujourd'hui, dans `.claude/settings.json`. Ils en
 - **Supprimer demande d'abord.** `rm`, `rmdir`, `unlink` et `git clean` demandent toujours. Le script de contrôle demande aussi pour les autres façons de supprimer ou de perdre du travail : `git reset --hard`, `git checkout --`, `git restore`, `find -delete`, `mv` ou `cp` sur un fichier existant, un script qui appelle `os.remove`, et cas semblables.
 - **Sortir du dossier du projet demande d'abord, même pour lire.** Cela couvre les outils de fichiers et les commandes shell. Exceptions : `/dev/null` et les flux standard, les dossiers temporaires de Claude (`/tmp/claude…`), le dossier mémoire de Claude pour ce projet, et les programmes système (`/usr/bin/…`) quand ils sont lancés, pas lus.
 
+- **Dans le navigateur (Claude in Chrome), lire est libre, agir est limité.** Remplir un formulaire (`form_input`) et envoyer un fichier ou une image à un site (`file_upload`, `upload_image`) sont interdits. Exécuter du code dans une page (`javascript_tool`) demande d'abord. Les mêmes règles s'appliquent aux actions enchaînées en un seul appel (`browser_batch`). Les clics et la saisie au clavier restent possibles, car ils servent aussi à lire (faire défiler, ouvrir un menu) : le mode de permission de Claude Code et la règle « lecture seule sur le web » les encadrent.
+
 Le script de contrôle est `scripts/hooks/guard.py`. Claude Code le lance avant chaque outil de fichiers et chaque commande shell. C'est un filet, pas un mur : il lit le texte de la commande, donc un chemin construit pendant l'exécution (une variable, un script écrit avant, un `cd` dans une commande précédente) peut lui échapper.
 
 ## Ce qui est partagé et ce qui reste privé
