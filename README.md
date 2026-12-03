@@ -20,41 +20,85 @@ market-analyser transforme cette expérience en un processus fixe, avec des règ
 
 ## Comment ça marchera
 
-### Une seule commande
+### Une commande pour commencer
 
-`/etude` est le point d'entrée unique. Au premier lancement, elle vous accueille. Ensuite, elle reprend le projet actif là où il s'était arrêté.
+`/study` est le point d'entrée. Au premier lancement, elle vous accueille : votre langue, votre niveau en marketing, notre façon de travailler ensemble. Ensuite, elle reprend le projet actif et vous propose la suite.
 
-### Le parcours guidé
+Vous n'avez pas à retenir les commandes : vous pouvez aussi écrire avec vos mots (« on reprend », « montre-moi le rapport »).
 
-| Phase | Ce qui se passe | Qui le fait |
-|---|---|---|
-| 0. Accueil | Votre langue, votre niveau en marketing, notre façon de travailler ensemble | Vous et Claude |
-| 1. Fiche projet | Claude vous interroge, une question à la fois : produit, problème, pays et langue visés, stade, objectif, budget, contraintes légales, ce que vous savez déjà. Vous validez la fiche | Vous et Claude |
-| 2. Documents existants | Vous déposez ce que vous avez déjà dans le dossier `inputs/` du projet. Claude le lit et note chaque élément avec son niveau de fiabilité. Les contradictions sont signalées. Vos documents ne sont jamais modifiés | Claude |
-| 3. Recherche | Des agents de recherche travaillent en parallèle, un sujet chacun : taille du marché, concurrents et substituts, clients et personas, demande, canaux, risques, tendances, prix et modèle économique. Le coût est annoncé et demande d'abord votre accord | Claude |
-| 4. Étude v1 | Une synthèse, présentée un point à la fois | Claude |
-| 5. Contestation | À tout moment, `/challenge` lance un agent indépendant qui cherche les oublis, les contradictions, les affirmations sans source et les sources tirées trop loin. Les corrections donnent la v2, la v3… | Vous décidez quand |
-| 6. Terrain | Claude prépare ce que vous seul pouvez faire : entretiens clients, questions sur le prix, page de liste d'attente, volumes de mots-clés, lecture de vos propres données. Les résultats entrent dans la version suivante | Vous, guidé par Claude |
-| 7. Plan marketing | Pour chaque étape (avant le lancement, lancement, croissance) et chaque persona : actions gratuites, campagnes payantes, textes publicitaires, prompts pour visuels IA, indicateurs de réussite et seuils de décision | Claude |
-| 8. Clôture | Vous déclarez l'étude terminée. Claude produit le rapport HTML final | Vous |
+### Une étude découpée en modules
+
+L'étude est découpée en 19 modules. Chacun répond à une question, peut être contesté et relancé seul, sans refaire tout le reste. Claude affiche leur nom dans votre langue.
+
+| Module | Question |
+|---|---|
+| `framing` | Quel est votre projet ? Claude vous interroge, une question à la fois, et vous validez la fiche |
+| `intake` | Que disent les documents que vous avez déjà déposés dans `inputs/` ? (jamais modifiés) |
+| `competitors` | Qui vos clients utilisent-ils aujourd'hui à la place ? |
+| `demand` | Les gens cherchent-ils une solution ? Avec quels mots, à quelle saison ? |
+| `risks` | Qu'est-ce qui peut bloquer le projet ? |
+| `personas` | Qui a le problème, et ce problème existe-t-il vraiment ? |
+| `market` | Combien de clients pouvez-vous atteindre en 12 mois ? |
+| `business-model` | Le projet peut-il gagner de l'argent ? |
+| `hypotheses` | Quels paris peuvent tuer le projet, et comment les tester ? |
+| `offer` | Votre offre correspond-elle au problème ? |
+| `creatives` | Quels textes et visuels (page de test, publicités, prompts pour les outils d'image ou de vidéo par IA) ? |
+| `synthesis` | Que décider : tester, changer de direction, lancer ou arrêter ? |
+| `positioning` | Quelle place prendre face aux concurrents, avec quelle promesse ? |
+| `environment` | Qu'est-ce qui change autour (lois, économie, technologie, société) ? |
+| `operations` | Comment produire et livrer ? (produit physique ou service local seulement) |
+| `naming` | Quel nom choisir ? (conflits de marques possibles, et avis marketing séparé) |
+| `channels` | Où trouver vos clients, gratuitement et en payant ? |
+| `plan` | Que faire, dans quel ordre, avec quel budget ? |
+| `visibility` | Votre site et votre fiche d'app sont-ils faciles à trouver ? |
+
+### Deux passages
+
+1. **Premier passage : « le problème vaut-il la peine ? »** Cadrage, concurrents, demande, risques bloquants, personas, marché, modèle économique léger, paris à tester, textes d'une page de test, puis une synthèse courte.
+2. **Terrain (recommandé, jamais obligatoire).** Claude prépare ce que vous seul pouvez faire : entretiens, page de test, prévente, sondage. Sans terrain, la suite reste possible, mais le rapport dit en tête que les paris ne sont pas testés.
+3. **Deuxième passage.** Positionnement, environnement, risques complets, nom, canaux, modèle économique complet, synthèse complète, plan d'action, visibilité, publicités.
+
+Dans chaque passage, les modules avancent par vagues. Ceux d'une même vague tournent en parallèle. Le coût est annoncé avant chaque vague et demande votre accord.
+
+Un module ne se lance jamais si un module dont il dépend n'est pas fait : un choix de canaux sans personas n'a pas de sens. Quand un module change, ceux qui en dépendent sont marqués « à revoir », avec la cause. Claude vous propose de les relancer ; vous choisissez.
+
+### Contestation automatique
+
+À la fin de chaque module, un agent contradicteur indépendant relit les résultats et la méthode : oublis, contradictions, affirmations sans source, sources faibles, mauvais pays. Le chercheur corrige ou justifie son refus. Deux tours au maximum ; un désaccord restant vous est présenté avec les deux positions, et vous tranchez. Vous pouvez aussi lancer `/challenge` vous-même.
+
+### Versions
+
+- Chaque module garde toutes ses versions. Rien n'est écrasé.
+- Une version de l'étude est une photo de tous les modules. Elle reste ouverte tant que vous travaillez, et elle est figée quand vous dites avoir fini (`/done`).
+- À partir de la deuxième version, le rapport commence par ce qui a changé.
+
+### Ce que Claude ne peut pas faire seul
+
+Claude lit le web sans compte, sans payer et sans agir en votre nom. Certaines données demandent donc votre aide : volumes de recherche Google (compte Google Ads), taille d'audience des publicités, groupes fermés à rejoindre, données de votre propre site. Pour chacune, vous choisissez : la chercher vous-même avec ses explications, ou vous connecter pour que Claude la lise dans votre navigateur, avec une consigne stricte de lecture seule. Toute estimation est signalée comme telle, avec le moyen d'obtenir mieux. Ce qui est payant est dit et expliqué.
+
+### Le rapport
+
+Un rapport HTML, lisible hors ligne et imprimable. Il commence par l'état de l'étude (complète, utilisable ou incomplète), la décision recommandée (« ne pas lancer » est toujours envisagé), puis les preuves et le plan d'action. Chaque chiffre porte un badge de fiabilité. Les modules pas encore faits ou à revoir sont affichés comme tels, pour que vous voyiez les trous.
 
 ### Plusieurs projets
 
-Chaque projet a son propre dossier privé. `/nouveau-projet` en crée un, `/projets` les liste, et `/switch <projet>` change le projet actif. Les données ne passent jamais d'un projet à l'autre.
+Chaque projet a son propre dossier privé. `/new-project` en crée un, `/projects` les liste, et `/switch <projet>` change le projet actif. Les données ne passent jamais d'un projet à l'autre.
 
 ### Commandes prévues
 
 | Commande | Rôle |
 |---|---|
-| `/etude` | Démarrer, ou reprendre le projet actif à sa phase en cours |
-| `/nouveau-projet` | Créer un projet et commencer sa fiche |
-| `/projets` | Lister les projets et leur avancement |
+| `/study` | Démarrer, ou reprendre le projet actif et proposer la suite |
+| `/run <module>` | Lancer ou relancer un module |
+| `/status` | Voir où en est chaque module |
+| `/challenge <module>` | Contester un module |
+| `/done` | Dire « j'ai fini » : fige la version de l'étude, après confirmation |
+| `/report` | Produire le rapport HTML de la dernière version figée |
+| `/tasks` | Afficher ce que vous devez faire vous-même, et noter les résultats |
+| `/new-project` | Créer un projet et commencer sa fiche |
+| `/projects` | Lister les projets et leur avancement |
 | `/switch <projet>` | Changer de projet actif |
-| `/challenge` | Lancer la contestation sur la version en cours |
-| `/taches` | Afficher ce que vous devez faire vous-même, et noter les résultats |
-| `/rapport` | Produire le rapport HTML de la version en cours |
-| `/pubs` | Produire ou refaire les textes publicitaires et les prompts pour visuels |
-| `/stop` | Fermer la session et enregistrer où vous en êtes |
+| `/stop` | Fermer la session et enregistrer où vous en êtes (la version reste ouverte) |
 
 ## Les règles que suit chaque agent
 
@@ -74,10 +118,11 @@ La liste complète sera dans `CLAUDE.md`. En bref :
 ## Comment c'est construit
 
 - **La session Claude principale est le guide.** Elle seule vous parle. Les agents de recherche ne peuvent pas vous poser de questions : ils renvoient leurs questions ouvertes dans leur rapport.
-- **Les agents de recherche** (`.claude/agents/`) couvrent chacun un sujet. Ils peuvent seulement chercher sur le web, lire, et écrire leur propre brouillon. Ils ne peuvent pas lancer d'autres agents.
+- **Les agents sont découpés par rôle, pas par module** (`.claude/agents/`) : la session principale (le guide), un chercheur, un contradicteur, un créatif. Le chercheur est un seul agent générique : il se spécialise en lisant la fiche du module (`modules/<module>.md`). Plusieurs chercheurs tournent en parallèle, un par module d'une même vague. Ils peuvent seulement chercher sur le web, lire, et écrire leur propre brouillon. Ils ne peuvent pas lancer d'autres agents.
+- **Les sources sont classées** : primaires (statistiques officielles, rapports annuels, fiches des stores, avis de vrais clients), secondaires sérieuses (presse reconnue, études datées avec méthode), faibles (comparatifs d'affiliation, contenus sans auteur ni date). Un chiffre clé ne repose jamais sur une source faible seule.
 - **Un seul rédacteur par fichier.** Les agents écrivent seulement leur brouillon. La session principale fusionne les brouillons dans les dossiers du projet.
 - **Les hooks** sont de petits programmes que Claude Code lance automatiquement. Ils notent chaque recherche web et chaque page lue, bloquent les écritures hors du projet actif et dans `inputs/`, rappellent le projet actif au début de chaque session, et refusent de commiter les fichiers privés.
-- **Un script de vérification** bloque une version ou un rapport si une section obligatoire est vide, si une ligne n'a pas de niveau de fiabilité, si une ligne sourcée n'a pas de lien ou de citation, ou si un chiffre n'a pas de devise ou d'année.
+- **Un script de vérification** bloque la validation d'un module, une version ou un rapport si une section obligatoire est vide, si une ligne n'a pas de niveau de fiabilité, si une ligne sourcée n'a pas de lien ou de citation, ou si un chiffre n'a pas de devise ou d'année.
 
 ## Permissions (déjà en place)
 
@@ -98,6 +143,7 @@ Le script de contrôle est `scripts/hooks/guard.py`. Claude Code le lance avant 
 |---|---|
 | `CLAUDE.md`, `README.md` | `projects/<projet>/` : un dossier par projet, dont `inputs/` pour vos documents |
 | `.claude/agents/`, `.claude/skills/`, `.claude/settings.json` | `projects/.active` : le projet actif |
+| `modules/` : une fiche par module (but, sections obligatoires, sources, limites, contrôles) |
 | `templates/` : modèles de fichiers avec champs obligatoires | `user/glossaire.md` : les mots déjà expliqués |
 | `knowledge/` : méthode, liste de contrôle, grilles d'analyse, leçons anonymisées, règles publicitaires par réseau (datées) | |
 | `scripts/` : hooks, vérification, rapport HTML | |
@@ -107,7 +153,8 @@ Le script de contrôle est `scripts/hooks/guard.py`. Claude Code le lance avant 
 ## Prérequis
 
 - [Claude Code](https://code.claude.com/docs).
-- Optionnel : l'extension Claude in Chrome, pour les pages qui bloquent la lecture automatique.
+- Optionnel : l'extension Claude in Chrome, pour les pages qui bloquent la lecture automatique et pour lire, avec votre accord, des données de vos propres comptes.
+- Optionnel : [reddit-reader](https://github.com/aebrer/reddit-reader) (licence MIT), pour lire Reddit. Claude vous demande la permission avant de l'installer.
 - La recherche web de Claude Code ne peut pas choisir de pays. Pour les prix et catalogues d'un autre pays, un VPN de votre côté peut être nécessaire. L'outil vous le dira.
 
 ## Contribuer
