@@ -4,7 +4,7 @@ A guided market study for people who are not marketers, built on [Claude Code](h
 
 You type one command, explain your project, and Claude guides you step by step to a complete market study: market size, customers and personas, competitors, demand, marketing channels (free and paid), risks, business model, and a marketing action plan with ad copy and prompts for AI image or video tools. The final study is an HTML report you can read offline or print.
 
-> **Status: design phase.** The design is being written and validated. Nothing below is usable yet. This README describes how the tool will work, and it is updated with every change to the repository.
+> **Status: design phase.** The design is being written and validated. Nothing below is usable yet, except the permissions described in [Permissions](#permissions-already-in-place). This README describes how the tool will work, and it is updated with every change to the repository.
 
 ## Why this exists
 
@@ -78,6 +78,17 @@ The full list will live in `CLAUDE.md`. In short:
 - **One writer per file.** Agents write only their draft. The main session merges drafts into the project's records.
 - **Hooks** are small programs that Claude Code runs automatically. They log every web search and page read, block writes outside the active project, remind the active project at the start of each session, and refuse to commit private files.
 - **A verification script** blocks a version or a report if a required section is empty, a line has no reliability level, a sourced line has no link or quote, or a figure has no currency or year.
+
+## Permissions (already in place)
+
+These settings are active today, in `.claude/settings.json`. They frame how Claude works in this folder:
+
+- **Web reading is free.** Web search and page reading run without asking. They only read: no form, no post.
+- **Non-destructive work inside the project folder is free.** Claude Code's own permission mode decides the rest.
+- **Deleting asks first.** `rm`, `rmdir`, `unlink` and `git clean` always ask. The guard script also asks for other ways to delete or discard work: `git reset --hard`, `git checkout --`, `git restore`, `find -delete`, `mv` over an existing file, a script calling `os.remove`, and similar.
+- **Leaving the project folder asks first, even to read.** This covers file tools and shell commands. Exceptions: `/dev/null` and the standard streams, Claude's temporary folders (`/tmp/claude…`), Claude's memory folder for this project, and system programs (`/usr/bin/…`) when they are run, not read.
+
+The guard is `scripts/hooks/guard.py`, run by Claude Code before every file tool and shell command. It is a safety net, not a wall: it reads the text of the command, so a path built at run time (a variable, a script written earlier, a `cd` in an earlier command) can escape it.
 
 ## What is shared and what stays private
 
