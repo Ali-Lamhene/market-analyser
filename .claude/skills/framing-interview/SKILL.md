@@ -12,7 +12,7 @@ Read first: `modules/framing.md`, `templates/brief.md`, `knowledge/special-cases
 
 ## 1. Open
 
-- Say where we are: first module, about 15 short questions, about 15 to 30 minutes. Why: every other module starts from this brief.
+- Say where we are: first module, about 15 short questions. Why: every other module starts from this brief.
 - Say that "I don't know" is a good answer: it becomes *unknown* and the study tries to find out.
 - Say how the answers are used: kept private on this computer (R10), and never pasted into third-party tools (R21).
 
