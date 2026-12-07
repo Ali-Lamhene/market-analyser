@@ -28,7 +28,7 @@ Follow `knowledge/first-customers.md`, then the blocks of `modules/plan.md` rubr
 2. **Activation, retention, referral**: one indicator each, with a check date.
 3. **Free actions**: where to help without spam, respecting each place's rules.
 4. **Paid actions**: network, targeting allowed by the platform rules (minors, regulated sector), test budget. Each paid test has a stop threshold derived from the maximum acquisition cost of `business-model`.
-5. **Budget and calendar** per channel, aligned with the seasonality of `demand`. Total budget ≤ budget of `brief.md`: if not, cut, do not stretch.
+5. **Budget and calendar** per channel, aligned with the seasonality of `demand`. If the total is above the budget of `brief.md`, never cut alone: show the user two versions, (a) within the budget, with what is cut and what it costs the plan, and (b) extended, with the extra amount needed and what it brings. The user chooses; write the choice in `decisions.md` with the date. Never leave the plan partial to stay within the budget.
 6. **Measurement plan**: for each action, an indicator and a decision threshold set before the action (continue, change, stop).
 7. **"Launch" and "growth" stages**: broad outline only.
 
@@ -36,7 +36,7 @@ Conditional: regulated sector, approval lead times in the calendar; local servic
 
 ## 4. Check the plan is doable
 
-- Hours needed per week ≤ hours declared. Too broad for the time is the most common failure: fewer actions, done well.
+- Hours needed per week ≤ hours declared. Too broad for the time is the most common failure. If the plan needs more hours, same as the budget: show a version within the declared time (what is cut) and an extended one (hours needed, what it brings); the user chooses.
 - Every action respects the platform rules and the forbidden claims of `risks`. No fake testimonial (R11), no fake urgency.
 - Every threshold can actually be measured with the tools the user has.
 
@@ -51,6 +51,6 @@ Conditional: regulated sector, approval lead times in the calendar; local servic
 
 - Starting with all personas and all channels at once.
 - Actions without an indicator, or thresholds set after the results.
-- A total budget above the brief.
+- A total budget above the brief, cut or stretched without asking the user.
 - Paid ads before a single customer was found by hand.
 - Places named vaguely ("Facebook groups") instead of precisely.

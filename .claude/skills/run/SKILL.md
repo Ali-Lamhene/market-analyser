@@ -51,6 +51,7 @@ When the draft arrives:
 3. Fetch a sample of sources again yourself (at least 3, or all if fewer).
 4. Run `scripts/verifier` when it exists. If it blocks, send the draft back.
 Send back to the subagent what fails, with the precise point.
+If the subagent stopped at its budget with questions left open, tell the user what is missing and propose an extension (extra searches and pages, cost, what it brings), as R19 says. The user chooses.
 
 ## 5. Challenge
 

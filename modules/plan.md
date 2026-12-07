@@ -85,7 +85,7 @@ All the actions of the plan (the agent never publishes or pays).
 ### 13. Checks
 
 - `verifier`:
-  - total budget ≤ budget in `brief.md`;
+  - total budget ≤ budget in `brief.md`, or an extension chosen by the user and written in `decisions.md`;
   - each action has an indicator;
   - thresholds set;
   - 1 persona at the start.
