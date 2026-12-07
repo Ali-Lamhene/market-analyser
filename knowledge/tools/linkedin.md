@@ -2,6 +2,8 @@
 
 Used by `personas` (B2B) and `channels` (B2B). Last check: 2026-12-07. **No real-life test was done with this tool.** Behaviour not taken from an official page is a *hypothesis*.
 
+**Audience size: not used until tested in real life.** The forecast may only show inside a campaign being configured, which could create a draft (forbidden by R6). Until the user has tested it on their own account, `personas` and `channels` do not use LinkedIn for audience size: they write *unknown*, with this reason. The test is done by the user, only when a B2B project needs it; the agent only reads.
+
 ## What it brings
 
 - B2B only: who holds which job, in which companies, what they post and discuss.
