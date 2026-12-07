@@ -70,7 +70,7 @@ Which bets can kill the project, and how can they be tested fast and cheaply?
 
 - Main-agent skill: `field-work-preparation`.
 - `knowledge/running-a-customer-interview.md`.
-- `knowledge/test-and-threshold.md` (new: test page, pre-sale, small ad, survey, with reference thresholds).
+- `knowledge/test-and-threshold.md` (new: test page, pre-sale, small ad, survey, thresholds derived from the project's own figures, then compared with dated public figures).
 
 ### 9. Effort and split
 
