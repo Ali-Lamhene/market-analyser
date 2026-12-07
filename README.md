@@ -4,7 +4,7 @@ Une étude de marché guidée, pour les personnes qui ne sont pas du marketing, 
 
 Vous tapez une commande, vous expliquez votre projet, et Claude vous guide pas à pas jusqu'à une étude de marché complète : taille du marché, clients et personas, concurrents, demande, canaux marketing (gratuits et payants), risques, modèle économique, et un plan d'action marketing avec des textes publicitaires et des prompts pour les outils d'image ou de vidéo par IA. L'étude finale est un rapport HTML, lisible hors ligne ou imprimable.
 
-> **État : phase de conception.** La conception est en cours d'écriture et de validation. Rien de ce qui suit n'est encore utilisable, sauf les permissions décrites dans [Permissions](#permissions-déjà-en-place). Ce README décrit comment l'outil fonctionnera. Il est mis à jour à chaque modification du dépôt.
+> **État : début de la construction.** La conception est validée. Déjà en place : les permissions décrites dans [Permissions](#permissions-déjà-en-place) et `CLAUDE.md` (les règles de chaque agent et le rôle du guide). Les commandes, les agents et les fiches de modules ne sont pas encore écrits : `CLAUDE.md` décrit donc des commandes qui n'existent pas encore. Ce README décrit comment l'outil fonctionnera. Il est mis à jour à chaque modification du dépôt.
 
 ## Pourquoi cet outil
 
@@ -31,6 +31,8 @@ Vous n'avez pas à retenir les commandes : vous pouvez aussi écrire avec vos mo
 Claude mène l'étude. À chaque étape, il dit où vous en êtes, ce qu'on fait maintenant et pourquoi, et il vous pose les questions lui-même. Quand vous devez faire une manipulation (créer un compte, exporter des données), il vous la donne une étape à la fois et vérifie le résultat avant de passer à la suite.
 
 Si vous partez sur un autre sujet en cours de route, Claude le note dans une liste « mis de côté », vous ramène à l'étape en cours, et ressort la liste au bon moment. Vous restez maître : si vous insistez, il vous explique ce que ça coûte ou ce que ça bloque, puis il suit votre choix. L'étape en cours est enregistrée, et la reprise repart exactement de là.
+
+Au début de chaque étude, Claude fait le point sur vos comptes : seulement ceux utiles à cette étude (Google Ads pour les volumes de recherche, Meta pour la taille d'audience, Search Console si vous avez un site). Pour chaque compte qui vous manque, il explique ce qu'il apporte et ce qu'on perd sans lui, donne la marche à suivre pas à pas, et vous dit ce que ça coûte : rien pour ce dont l'étude a besoin. Google demande une carte bancaire, mais ne prélève rien tant qu'aucune publicité ne tourne. Meta ne demande aucune carte pour estimer une audience. Vous choisissez le compte à utiliser. Si vous ne voulez pas en créer, l'étude continue avec une solution de repli.
 
 ### Une étude découpée en modules
 
@@ -82,7 +84,9 @@ Un module ne se lance jamais si un module dont il dépend n'est pas fait : un ch
 
 Claude lit le web sans compte, sans payer et sans agir en votre nom. Certaines données demandent donc votre aide : volumes de recherche Google (compte Google Ads), taille d'audience des publicités, groupes fermés à rejoindre, données de votre propre site. Pour chacune, vous choisissez : la chercher vous-même avec ses explications, ou vous connecter pour que Claude la lise dans votre navigateur, avec une consigne stricte de lecture seule.
 
-C'est toujours vous qui vous connectez : Claude ne tape jamais d'identifiant, de mot de passe ni de code de validation. Dans votre session, il peut naviguer, chercher et filtrer, mais jamais créer, enregistrer (même un brouillon), publier, payer, suivre ou changer un réglage. Seul un agent dédié peut cliquer dans votre session, et chaque clic vous est demandé avant de partir. Toute estimation est signalée comme telle, avec le moyen d'obtenir mieux. Ce qui est payant est dit et expliqué.
+C'est toujours vous qui vous connectez : Claude ne tape jamais d'identifiant, de mot de passe ni de code de validation. Dans votre session, il peut naviguer, chercher et filtrer, mais jamais créer, enregistrer (même un brouillon), publier, payer, suivre ou changer un réglage. Seul un agent dédié peut cliquer dans votre session, et chaque clic vous est demandé avant de partir. Avant de lire quoi que ce soit, Claude vérifie que le compte connecté est bien celui que vous avez choisi, et s'arrête sinon. Toute estimation est signalée comme telle, avec le moyen d'obtenir mieux. Ce qui est payant est dit et expliqué.
+
+Ce qu'on obtient gratuitement (vérifié en décembre 2026) : Keyword Planner donne des volumes de recherche en fourchettes (par exemple « 10 k – 100 k par mois ») sans aucune campagne ; Meta donne une taille d'audience estimée sans campagne ni carte ; la bibliothèque publicitaire de Meta montre, pour toute publicité diffusée en Europe, combien de personnes l'ont vue et à qui elle s'adressait. Les outils d'estimation de téléchargements d'apps (comme AppTweak) refusent souvent les adresses Gmail : sans adresse sur votre propre nom de domaine, l'étude se contente des notes et du nombre d'avis publics des boutiques d'apps.
 
 ### Le rapport
 
@@ -118,7 +122,7 @@ Chaque projet a son propre dossier privé. `/new-project` en crée un, `/project
 
 ## Les règles que suit chaque agent
 
-La liste complète sera dans `CLAUDE.md`. En bref :
+La liste complète est dans `CLAUDE.md` (en anglais, comme tous les fichiers lus par Claude). En bref :
 
 - **Un point à la fois** quand Claude vous parle, sauf si vous demandez tout d'un coup.
 - **Chaque information a un niveau de fiabilité** : sourcée (lien, citation exacte, dates, lieu de consultation), déclarée par vous, estimation (avec sa méthode), hypothèse, ou inconnue. Rien n'est affirmé sans niveau.
@@ -162,9 +166,9 @@ Le script de contrôle est `scripts/hooks/guard.py`. Claude Code le lance avant 
 | `CLAUDE.md`, `README.md` | `projects/<projet>/` : un dossier par projet, dont `inputs/` pour vos documents |
 | `.claude/agents/`, `.claude/skills/`, `.claude/settings.json` | `projects/.active` : le projet actif |
 | `modules/` : une fiche par module (but, sections obligatoires, sources, limites, contrôles) |
-| `templates/` : modèles de fichiers avec champs obligatoires | `user/glossaire.md` : les mots déjà expliqués |
+| `templates/` : modèles de fichiers avec champs obligatoires | `user/glossary.md` : les mots déjà expliqués |
 | `knowledge/` : méthode, liste de contrôle, grilles d'analyse, leçons anonymisées, règles publicitaires par réseau (datées) | |
-| `scripts/` : hooks, vérification, rapport HTML, serveur local des commentaires | |
+| `scripts/` : hooks, vérification, rapport HTML, serveur local des commentaires | `CLAUDE.local.md` : vos règles personnelles pour Claude dans ce dossier (par exemple le compte à utiliser) |
 
 `.gitignore` exclut les dossiers privés. Ne les forcez jamais dans Git.
 
