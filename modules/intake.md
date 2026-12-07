@@ -40,7 +40,7 @@ Only if `inputs/` contains files. Re-run at each new drop; it then reads only th
 
 - Tool export (Keyword Planner, Search Console): *sourced*, with the tool and the export date.
 - Personal note: *declared by the user*.
-- Document that cites a source: "to be checked" by the module concerned.
+- Document that cites a source: level *declared by the user*, with the flag "to be checked" for the researcher of the module concerned.
 
 ### 7. Sources and read-only limits
 

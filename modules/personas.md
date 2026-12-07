@@ -46,7 +46,7 @@ Always, in the first pass (wave 3). Re-run proposed after field work.
 - Buying behaviour: who decides, who pays, who uses.
 - Segmentation: definition of each segment, quantified by `market`.
 
-Each trait: *sourced* (quote, link, date) or "assumed". No detail invented to look lively (first name, exact age, photo).
+Each trait: *sourced* (quote, link, date) or *hypothesis*. No detail invented to look lively (first name, exact age, photo).
 
 The user can change the priority personas; `plan` starts from their choice.
 
@@ -125,7 +125,7 @@ Medium; high for a marketplace or several countries. Can be split by side or by 
   - every segment of the checklist has a status and a reason;
   - 5 sheets at most;
   - 2 priority personas at most (2 per side for a marketplace);
-  - every trait *sourced* or "assumed";
+  - every trait *sourced* or *hypothesis*;
   - every quote has a link and a date;
   - every priority score has its source.
 - Challenger:
