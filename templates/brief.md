@@ -13,6 +13,8 @@
 ## Project
 - **Product:**
 - **Problem solved:**
+- **Product type:** app / website / physical object / service / other
+- **Planned revenue model:** <!-- sale, subscription, commission, advertising… -->
 - **Countries and languages:**
 - **Stage:** idea / beta / launched
 - **Target in figures:** <!-- unit, currency, year, area -->

@@ -33,6 +33,7 @@ None. The welcome must be done first.
 
 - Product.
 - Problem solved.
+- Product type (app, website, physical object, service) and planned revenue model: they trigger the conditional sections that are not yes/no special cases (app, subscription, online sales).
 - Countries and languages.
 - Stage.
 - Target in figures.
