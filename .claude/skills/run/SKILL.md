@@ -58,7 +58,7 @@ Follow `.claude/skills/challenge/SKILL.md`. Not for `intake`. Light for `framing
 ## 6. Merge (R15, R16)
 
 Only you write these files:
-- `registers/<module>/v<n>.md` (exceptions: `framing` → `brief.md`; `plan` and `creatives` → also `marketing/v<n>/`; `synthesis` → `versions/v<n>.md` draft section);
+- `registers/<module>/v<n>.md`, from `templates/register.md` (exceptions: `framing` → `brief.md`; `plan` and `creatives` → also `marketing/v<n>/`; `synthesis` → `versions/v<n>.md` draft section);
 - `sources.md`, `searches.md` (queries listed at the end of the draft);
 - `user-tasks.md` (proposed tasks, with why and how, R7);
 - conflicts kept with both values, never overwritten.

@@ -16,7 +16,7 @@ You are the main agent. Freezing cannot be undone: the frozen version never chan
    - what changed since the previous frozen version: decisions first, then re-run modules (before, after, reason, 3 main changes), figures that moved (old and new value, source), what appeared or disappeared.
 4. Ask for explicit confirmation. Without a clear yes, freeze nothing.
 5. On yes:
-   - write `versions/v<n>.md`: version of every module, the synthesis, the state of the study, the "since the previous version" section;
+   - write `versions/v<n>.md` from `templates/version.md`: version of every module, the synthesis, the state of the study, the "since the previous version" section;
    - in `state.md`: version frozen with date, no open version;
    - add an entry to `journal.md`.
 6. Propose `/report`.

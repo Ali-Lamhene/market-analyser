@@ -8,7 +8,7 @@ argument-hint: [project-name]
 
 1. If another project is active with unsaved progress, update its `state.md` and `journal.md` first (as `/stop` does).
 2. Ask for a short project name if none is given. Turn it into a folder name: lowercase, letters, digits and dashes. Refuse a name already used in `projects/`.
-3. Create `projects/<name>/` from `templates/`: `brief.md`, `state.md` (19 modules `not-started`, pass 1, current step "framing"), `journal.md`, `decisions.md`, `user-tasks.md`, `searches.md`, `sources.md`, and the empty folders `inputs/`, `research/`, `registers/`, `challenges/`, `versions/`, `marketing/`, `report/`. If `templates/` does not exist yet, say so and stop.
+3. Create `projects/<name>/` from `templates/` (replace `{{project}}` and `{{date}}`): `brief.md`, `state.md` (19 modules `not-started`, pass 1, current step "framing"), `journal.md`, `decisions.md`, `user-tasks.md`, `searches.md`, `sources.md`, and the empty folders `inputs/`, `research/`, `registers/`, `challenges/`, `versions/`, `marketing/`, `report/`. If `templates/` does not exist yet, say so and stop.
 4. Write the name in `projects/.active`.
 5. Say that the project data stays private on this computer and is never committed (R10).
 6. Say that the user can drop their own documents (notes, figures, exports) in `projects/<name>/inputs/` at any time.

@@ -20,7 +20,7 @@ You are the main agent. The subagents never talk to each other: you relay.
 Launch the `challenger` subagent with:
 - the module, its version, the round (1), the challenge type (light, full, full with ad rules);
 - the files to read: the draft or register, `sources.md`, `searches.md`, `fetch-log`, `modules/<module>.md`;
-- the file to write: `research/<module>/v<n>-challenge-r1.md`.
+- the file to write: `research/<module>/v<n>-challenge-r1.md`, from `templates/challenge-round.md`.
 
 Do not add your own opinion or the conclusions to its instructions.
 
@@ -36,7 +36,7 @@ Never an automatic third round. The user may ask for one.
 
 ## 4. After
 
-1. Write `challenges/<module>/v<n>-<date>.md`: every point, its severity and what was done with it.
+1. Write `challenges/<module>/v<n>-<date>.md` from `templates/challenge-summary.md`: every point, its severity and what was done with it.
 2. A disagreement still open: present it to the user with both positions, without taking sides; the user decides; record it in `decisions.md`.
 3. Status `challenged`, then continue the merge and presentation of `/run`.
 4. Pass on every challenger point, counted, without softening (R18).
