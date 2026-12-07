@@ -56,6 +56,7 @@ Which name to choose, or does the existing name cause a problem?
 ### 8. Know-how
 
 - Main-agent skill: `naming-advice`.
+- `knowledge/brand-name-origins.md` (how big brands found their names: techniques for creative proposals).
 - `knowledge/name-checking.md` (new: databases, Nice classes, mandatory wording).
 
 ### 9. Effort and split
