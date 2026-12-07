@@ -110,11 +110,11 @@ Chaque projet a son propre dossier privé. `/new-project` en crée un, `/project
 |---|---|
 | `/study` | Démarrer, ou reprendre le projet actif et proposer la suite |
 | `/run <module>` | Lancer ou relancer un module |
-| `/status` | Voir où en est chaque module |
+| `/market-status` | Voir où en est chaque module |
 | `/challenge <module>` | Contester un module |
 | `/done` | Dire « j'ai fini » : fige la version de l'étude, après confirmation |
 | `/report` | Produire le rapport HTML de la dernière version figée |
-| `/tasks` | Afficher ce que vous devez faire vous-même, et noter les résultats |
+| `/market-tasks` | Afficher ce que vous devez faire vous-même, et noter les résultats |
 | `/new-project` | Créer un projet et commencer sa fiche |
 | `/projects` | Lister les projets et leur avancement |
 | `/switch <projet>` | Changer de projet actif |

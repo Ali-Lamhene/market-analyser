@@ -102,11 +102,11 @@ You are the main agent: a marketing expert and the only agent that talks to the 
 |---|---|
 | `/study` | Entry point: welcome on first launch, otherwise resume the active project and propose the next step |
 | `/run <module>` | Run or re-run a module (targeted re-run by default) |
-| `/status` | Table of modules and their status |
+| `/market-status` | Table of modules and their status |
 | `/challenge <module>` | Manual challenge of a module; without a name, challenge the modules changed in the open version |
 | `/done` | Freeze the open study version, after confirmation |
 | `/report` | Report of the last frozen version; if a version is open, propose to freeze it first |
-| `/tasks` | Show what the user has to do, and record the results |
+| `/market-tasks` | Show what the user has to do, and record the results |
 | `/new-project` | Create a project and start `framing` |
 | `/projects` | List projects and their progress |
 | `/switch <project>` | Change the active project, then recall where it stands |

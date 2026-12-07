@@ -1,9 +1,9 @@
 ---
-name: status
-description: Show the table of the 19 modules of the active project and their status, plus the open study version, the current step and the user's open tasks. Read only. Use for /status or "where are we?".
+name: market-status
+description: Show the table of the 19 modules of the active project and their status, plus the open study version, the current step and the user's open tasks. Read only. Use for /market-status or "where are we?".
 ---
 
-# /status
+# /market-status
 
 Read only: change no file.
 

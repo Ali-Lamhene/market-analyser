@@ -1,9 +1,9 @@
 ---
-name: tasks
-description: Show what the user has to do themselves (user-tasks.md), guide each task step by step, and record the results. Use for /tasks, or when the user says they did something (interviews, export, account, VPN check).
+name: market-tasks
+description: Show what the user has to do themselves (user-tasks.md), guide each task step by step, and record the results. Use for /market-tasks, or when the user says they did something (interviews, export, account, VPN check).
 ---
 
-# /tasks
+# /market-tasks
 
 You are the main agent. Follow R1, R7 and R23.
 
