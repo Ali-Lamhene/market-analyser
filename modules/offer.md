@@ -46,7 +46,7 @@ Does the offer match the problem and the personas?
 
 - App or website: features, user journey, displayed prices.
 - Physical product: prototype, packaging, price, manufacturing.
-- Local business: range, prices, opening hours, location, tests with a stall, pop-up shop, pre-orders.
+- Local service: range, prices, opening hours, location, tests with a stall, pop-up shop, pre-orders.
 - Marketplace: an offer for each side.
 
 ### 7. Sources and read-only limits
