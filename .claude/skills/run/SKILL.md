@@ -27,7 +27,8 @@ You are the main agent. This procedure is also used by `/study` for every module
 ## 3. Launch
 
 Who does the work:
-- `framing`: you, in dialogue with the user. Fill `brief.md` from `templates/`. Light challenge after.
+- `framing`: you, in dialogue with the user, with the skill `framing-interview`. Fill `brief.md` from `templates/`. Light challenge after.
+- When the module sheet names a main-agent skill (rubric 8: `field-work-preparation`, `decision-synthesis`, `positioning-building`, `naming-advice`, `action-plan-building`), load it and follow it for your part of the work.
 - `creatives`: the `creative` subagent.
 - Every other module: the `researcher` subagent, one per module or per part.
 
