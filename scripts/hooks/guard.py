@@ -76,6 +76,10 @@ BROWSER_BATCH = "mcp__claude-in-chrome__browser_batch"
 # Browser actions that send data to a site. Also denied in .claude/settings.json.
 BROWSER_DENIED = {"form_input", "file_upload", "upload_image"}
 BROWSER_ASK = {"javascript_tool"}
+# Clicking and typing in the user's browser: the main session only.
+# Claude Code sends agent_type when the call comes from a subagent
+# (checked on 2026-12-07) and leaves it out for the main session.
+BROWSER_COMPUTER = "mcp__claude-in-chrome__computer"
 
 
 def decide(decision, reason):
@@ -93,11 +97,19 @@ def ask(reason):
     decide("ask", reason)
 
 
-def check_browser_batch(tool_input):
+def deny_subagent_clicks(data):
+    if data.get("agent_type"):
+        decide("deny", "only the main session may click or type in the browser"
+               f" (called by subagent {data.get('agent_type')})")
+
+
+def check_browser_batch(data, tool_input):
     """A batch runs several browser actions in one call. Apply the same
     rules to each action as to the action called alone."""
     names = [str(item.get("name", "")).split("__")[-1]
              for item in tool_input.get("actions") or [] if isinstance(item, dict)]
+    if "computer" in names:
+        deny_subagent_clicks(data)
     denied = sorted(set(names) & BROWSER_DENIED)
     if denied:
         decide("deny", "browser batch contains a forbidden action: " + ", ".join(denied))
@@ -225,7 +237,9 @@ def main():
         if tool == "Bash":
             check_bash(ctx, tool_input.get("command", ""))
         elif tool == BROWSER_BATCH:
-            check_browser_batch(tool_input)
+            check_browser_batch(data, tool_input)
+        elif tool == BROWSER_COMPUTER:
+            deny_subagent_clicks(data)
         else:
             check_file_tool(ctx, tool, tool_input)
     except SystemExit:

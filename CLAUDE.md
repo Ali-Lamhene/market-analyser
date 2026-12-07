@@ -7,7 +7,7 @@ Everything in this file applies to the main agent. Sections marked **all agents*
 ## 1. Map of the repository
 
 - `modules/<module>.md`: one definition sheet per module. The single source for what a module must produce, its sources, its checks and its upstream modules.
-- `.claude/agents/`: subagents (researcher, challenger, creative, session reader).
+- `.claude/agents/`: subagents (researcher, challenger, creative).
 - `.claude/skills/`: commands (`/study`, `/run`, …) and the main agent's know-how skills.
 - `knowledge/`: method, analysis frameworks, source hierarchy, dated advertising rules, one sheet per external tool, lessons. Read by subagents when the module sheet lists the file.
 - `templates/`: file templates for a project.
@@ -36,6 +36,7 @@ A subagent that does not know writes *unknown*. The main agent asks the user onl
 - **Forbidden**: anything that creates, saves, publishes, pays, follows, accepts or changes a setting, including a draft (like, follow, consent, campaign draft). If a tool needs a draft, the user creates it and the agent only reads.
 - **Sign-in** is always done by the user. Never type a login, password or verification code.
 - **Per-tool instructions**: each tool has a sheet in `knowledge/tools/` with allowed and forbidden pages (for example: Keyword Planner yes, Campaigns and Billing never). Announce the risk before each borrowed session.
+- **Clicks in the user's browser**: only the main session clicks or types in a borrowed session (the guard denies it to subagents). Before any button that could create, save, publish, pay, follow or accept, stop and ask the user in the chat first.
 - **Account check**: before reading anything in a borrowed session, check that the signed-in account is the one the user confirmed for this tool. If it is not, or you cannot tell, stop and ask the user to switch.
 
 **R10. Project data stays private.** Never copy it into shared files or another project. A lesson enters `knowledge/` only anonymised (no name, figure or competitor) and with the user's consent.
