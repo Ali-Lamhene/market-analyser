@@ -27,7 +27,8 @@ If the project already has a name: no proposals. Check it for conflicts only (se
 
 ## 3. Check the short list (researchers)
 
-- Before launching, tell the user: each name will be typed into public databases (trademark offices, domain registries, social networks, stores). Nothing is reserved. Get consent and announce the cost (one `researcher` per name, in parallel, R19).
+- **Consent, once per project.** Look in `decisions.md` for the consent to type names into public databases. If it is missing, tell the user once: each name will be typed into public databases (trademark offices, domain registries, social networks, stores); nothing is reserved; a name typed in a domain registry may be noticed by people who buy domains to resell them. Write the answer in `decisions.md` with the date. Do not ask again in this project.
+- Announce the cost of each launch (one `researcher` per name, in parallel, R19).
 - Instructions follow `/run`, with `knowledge/name-checking.md`: Nice classes with the reason, every database of rubric 7 including the office of each target country, close forms, meaning in each language of the market, domains and social accounts by reading only, date of each check.
 - Queries contain only the name and generic words, never the brief (R21).
 
