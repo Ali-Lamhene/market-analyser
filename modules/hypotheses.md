@@ -46,7 +46,7 @@ Which bets can kill the project, and how can they be tested fast and cheaply?
   - cost and time.
 - **Minimum offer to test**: the smallest product that tests bet no. 1, what is cut, cost, time.
 - **Interview method**: questions about past facts, without presenting the product; a reading grid.
-- **Recruitment**: precise places to find 10 people per priority persona; minimum number of interviews.
+- **Recruitment**: precise places to find people of each priority persona. Suggested: about 5 interviews per priority persona, optional; no minimum.
 - Recommended physical and digital field-work means (physical: face to face, on-site observation, trade fairs, local events; digital: video call, phone, survey, test page, pre-sale, communities while respecting their rules, small test ad).
 - **Test page text** (written here, because `creatives` only exists in the second pass):
   - headline, provisional promise, call to action;

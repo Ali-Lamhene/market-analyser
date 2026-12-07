@@ -15,7 +15,7 @@ The `verifier` checks that the guide has no question about the future and no pre
 ## 2. Who and how many
 
 - Interview people from one priority persona at a time.
-- Aim for at least 5 interviews per priority persona (the minimum set in the `hypotheses` register). Stop adding when new interviews repeat what you already heard.
+- Suggest about 5 interviews per priority persona. This is optional, never a minimum: fewer interviews still count, and the register says how many were done. Stop adding when new interviews repeat what you already heard.
 - Recruit in the places listed in the recruitment plan. Respect each community's rules.
 - The user runs the interviews. The agent never contacts people.
 

@@ -37,7 +37,7 @@ Then compare with public reference rates:
 
 ## 4. Sample size
 
-- A threshold on a tiny sample means little. Set a minimum sample (visitors, interviews) before calling the result.
+- A threshold on a tiny sample means little. For a page test, a pre-sale or an ad, set a minimum sample (visitors, clicks) before calling the result. Interviews have no minimum: report how many were done.
 - Below the minimum, the result is "inconclusive", not "confirmed".
 
 ## 5. Reading the result

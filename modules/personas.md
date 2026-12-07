@@ -112,7 +112,7 @@ Medium; high for a marketplace or several countries. Can be split by side or by 
 
 ### 12. User tasks
 
-- Interviews with 5 people of a priority persona, with the guide provided (field work).
+- Interviews with people of a priority persona (about 5 suggested, optional), with the guide provided (field work).
 - Read a closed group.
 - B2B: borrowed session on LinkedIn (see `knowledge/tools/linkedin.md`).
 
