@@ -4,6 +4,7 @@
 - **Open study version:** none
 - **Last frozen version:** none
 - **Current step:** framing <!-- precise enough to resume exactly here -->
+- **Token budget:** not set <!-- tokens for the whole project, asked at /new-project; scripts/hooks/budget.py warns at 80 % and asks before a subagent at 100 %; "not set" = count only -->
 - **Last update:** {{date}}
 
 ## Modules

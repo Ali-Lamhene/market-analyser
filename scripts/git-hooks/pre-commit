@@ -1,0 +1,4 @@
+#!/bin/sh
+# Refuses a commit that contains private data (rule R10).
+# Enable once: git config core.hooksPath scripts/git-hooks
+exec python3 "$(git rev-parse --show-toplevel)/scripts/hooks/commit_check.py"

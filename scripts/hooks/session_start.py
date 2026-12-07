@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""SessionStart hook: put the active project and its state.md in context.
+
+Claude Code adds what this script prints to the start of the session, so
+the main agent knows where the study stands before the first message
+(rule R20). It still reads decisions.md itself.
+"""
+
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import active_project, project_root, read_input  # noqa: E402
+
+MAX_CHARS = 6000
+
+
+def main():
+    try:
+        data = read_input()
+    except Exception:
+        data = {}
+    root = project_root(data)
+    if not os.path.exists(os.path.join(root, "user", "profile.md")):
+        print("market-analyser: first launch (no user/profile.md). /study starts with the welcome.")
+        return
+    project = active_project(root)
+    if not project:
+        print("market-analyser: no active project. /study lists the projects or proposes /new-project.")
+        return
+    path = os.path.join(root, "projects", project, "state.md")
+    try:
+        with open(path, encoding="utf-8") as f:
+            state = f.read()
+    except OSError:
+        print(f"market-analyser: active project '{project}', but its state.md is missing.")
+        return
+    if len(state) > MAX_CHARS:
+        state = state[:MAX_CHARS] + "\n[... cut: read the full file]"
+    print(f"market-analyser: active project '{project}'. Read decisions.md before acting (R20).\n"
+          f"Content of projects/{project}/state.md:\n\n{state}")
+
+
+if __name__ == "__main__":
+    main()

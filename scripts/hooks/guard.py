@@ -11,7 +11,19 @@ It asks the user for confirmation before:
    a script calling os.remove...);
 3. a browser batch (several Claude in Chrome actions in one call) that
    runs code in the page. A batch that fills a form or uploads a file
-   is refused, as these actions are refused when called alone.
+   is refused, as these actions are refused when called alone;
+4. a file tool write (Write, Edit...) that leaves the active project:
+   into another project, or into a shared file of the tool while a
+   project is active (rule R10: project data never goes to shared files);
+5. a new file in projects/<project>/inputs/. Changing or replacing a file
+   there is refused: the user's documents stay as they were dropped;
+6. a `git commit` with a project name in its added lines. A commit with a
+   file of projects/, user/, *.local.md or PLAN.md is refused (R10).
+
+The study subagents (researcher, challenger, creative) may write only their
+own draft: projects/<active>/research/<module>/v<n>[-<part>].md, for the
+latest version n of that module (rule R16), or Claude's temporary folders.
+Any other write by them is refused.
 
 Allowed outside the project without asking: /dev/null and the standard
 streams, Claude's own temporary folders (/tmp/claude...), Claude's memory
@@ -29,6 +41,14 @@ import os
 import re
 import shlex
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    from common import STUDY_AGENTS, active_project
+    import commit_check
+    IMPORT_ERROR = None
+except Exception as error:  # A missing helper must not open the door.
+    IMPORT_ERROR = error
 
 EXEC_DIRS = ("/usr/bin/", "/bin/", "/usr/local/bin/", "/usr/sbin/", "/sbin/")
 COMMAND_PREFIXES = {
@@ -146,7 +166,61 @@ class Context:
         return re.match(r"^/tmp/claude(-[^/]+)?(/|$)", path) is not None
 
 
-def check_file_tool(ctx, tool, tool_input):
+WRITE_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
+DRAFT_RE = re.compile(r"^research/([a-z-]+)/v([0-9]+)(-[a-z0-9-]+)?\.md$")
+
+
+def is_temp(ctx, path):
+    """Claude's temporary folders, outside the project folder."""
+    return re.match(r"^/tmp/claude(-[^/]+)?(/|$)", path) is not None \
+        and not inside(path, ctx.root)
+
+
+def latest_version(folder):
+    numbers = [int(m.group(1)) for name in os.listdir(folder)
+               if (m := re.match(r"^v([0-9]+)", name))] if os.path.isdir(folder) else []
+    return max(numbers, default=0)
+
+
+def check_subagent_write(ctx, agent, path):
+    if is_temp(ctx, path):
+        return
+    active = active_project(ctx.root)
+    if active:
+        base = os.path.join(ctx.root, "projects", active)
+        if inside(path, base):
+            found = DRAFT_RE.match(os.path.relpath(path, base))
+            if found and os.path.exists(os.path.join(ctx.root, "modules", found.group(1) + ".md")):
+                folder = os.path.join(base, "research", found.group(1))
+                if int(found.group(2)) >= latest_version(folder):
+                    return
+                decide("deny", f"subagent {agent} may not change an older draft: {path}")
+    decide("deny", f"subagent {agent} may write only its own draft"
+           f" projects/<active>/research/<module>/v<n>.md (rule R16), not {path}")
+
+
+def check_write(ctx, data, tool, path):
+    projects = os.path.join(ctx.root, "projects")
+    rel = os.path.relpath(path, projects) if inside(path, projects) else None
+    parts = rel.split(os.sep) if rel else []
+    if len(parts) >= 3 and parts[1] == "inputs":
+        if tool != "Write" or os.path.exists(path):
+            decide("deny", "inputs/ is read-only: the user's documents are never changed")
+        ask(f"new file in inputs/ (the user's documents): {path}")
+    agent = data.get("agent_type")
+    if agent in STUDY_AGENTS:
+        check_subagent_write(ctx, agent, path)
+        return
+    active = active_project(ctx.root)
+    if parts and parts[0] not in (".active",) and len(parts) >= 2 and parts[0] != active:
+        ask(f"write into another project than the active one ({active}): {path} (rule R10)")
+    if active and not rel and not is_temp(ctx, path) and not inside(path, ctx.memory) \
+            and not inside(path, os.path.join(ctx.root, "user")):
+        ask(f"write into a shared file while project '{active}' is active: {path}."
+            " Project data never goes into shared files (rule R10)")
+
+
+def check_file_tool(ctx, tool, tool_input, data):
     keys = {
         "Read": ["file_path"], "Edit": ["file_path"], "MultiEdit": ["file_path"],
         "Write": ["file_path"], "NotebookEdit": ["notebook_path"],
@@ -162,6 +236,8 @@ def check_file_tool(ctx, tool, tool_input):
         path = ctx.resolve(value)
         if not ctx.allowed(path):
             ask(f"{tool} outside the project folder: {path}")
+        if tool in WRITE_TOOLS:
+            check_write(ctx, data, tool, path)
 
 
 def at_command_position(command, start):
@@ -209,7 +285,24 @@ def check_overwrite(ctx, command):
             ask(f"{name} overwrites an existing file: {dest}")
 
 
+GIT_COMMIT = re.compile(r"\bgit\b" + SEGMENT + r"\bcommit\b")
+
+
+def check_commit(ctx, command):
+    found = GIT_COMMIT.search(command)
+    if not found:
+        return
+    rest = command[found.end():].split("&&")[0]
+    include_unstaged = re.search(r"(^|\s)(-[a-zA-Z]*a[a-zA-Z]*|--all)(\s|$)", rest) is not None
+    blocking, doubtful = commit_check.check(ctx.root, include_unstaged)
+    if blocking:
+        decide("deny", "; ".join(blocking) + " (rule R10)")
+    if doubtful:
+        ask("; ".join(doubtful) + ". Check it is not private data (rule R10)")
+
+
 def check_bash(ctx, command):
+    check_commit(ctx, command)
     for pattern, reason in DELETE_PATTERNS:
         if re.search(pattern, command):
             ask(reason)
@@ -231,6 +324,8 @@ def check_bash(ctx, command):
 def main():
     try:
         data = json.load(sys.stdin)
+        if IMPORT_ERROR:
+            ask(f"the guard could not load its helpers ({IMPORT_ERROR!r}), so it asks")
         ctx = Context(data)
         tool = data.get("tool_name", "")
         tool_input = data.get("tool_input") or {}
@@ -241,7 +336,7 @@ def main():
         elif tool == BROWSER_COMPUTER:
             deny_subagent_clicks(data)
         else:
-            check_file_tool(ctx, tool, tool_input)
+            check_file_tool(ctx, tool, tool_input, data)
     except SystemExit:
         raise
     except Exception as error:  # Never let a bug in the guard open the door.

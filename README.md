@@ -157,6 +157,13 @@ Ces réglages sont actifs dès aujourd'hui, dans `.claude/settings.json`. Ils en
 
 - **Dans le navigateur (Claude in Chrome), lire est libre, agir est limité.** Remplir un formulaire (`form_input`) et envoyer un fichier ou une image à un site (`file_upload`, `upload_image`) sont interdits. Exécuter du code dans une page (`javascript_tool`) demande d'abord. Les mêmes règles s'appliquent aux actions enchaînées en un seul appel (`browser_batch`). Les clics et la saisie au clavier (`computer`) sont réservés à la session principale : le script de contrôle les refuse aux autres agents, y compris dans `browser_batch`. Ils servent aussi à lire (faire défiler, ouvrir un menu) ; la règle « lecture seule sur le web » les encadre, et Claude vous demande avant tout bouton qui pourrait créer, enregistrer, publier ou payer.
 
+- **Les écritures restent dans le projet actif.** Écrire dans un autre projet, ou dans un fichier partagé de l'outil pendant qu'un projet est actif, demande d'abord : les données d'un projet ne vont jamais dans les fichiers partagés. Les sous-agents de l'étude (chercheur, contradicteur, créatif) écrivent seulement leur propre brouillon (`research/<module>/v<n>.md`, dernière version) ; le reste leur est refusé.
+- **`inputs/` est en lecture seule.** Modifier ou remplacer un de vos documents est refusé. Ajouter un nouveau fichier demande d'abord.
+- **Les commits sont contrôlés.** Un commit qui contient un fichier de `projects/`, `user/`, un `*.local.md` ou `PLAN.md` est refusé. Si un nom de projet apparaît dans les lignes ajoutées, Claude demande d'abord (fausse alerte possible : un nom peut être un mot courant).
+- **Journal des pages lues.** Chaque recherche web et chaque page lue est notée dans `projects/<projet>/fetch-log` (heure, outil, agent, adresse ou requête). Le contrôle des sources s'en sert pour repérer un lien cité mais jamais visité.
+- **Compteur de budget.** Les tokens consommés (sous-agents compris) sont estimés à partir des journaux de session de Claude Code sur votre ordinateur, et notés dans `projects/<projet>/budget.json`. C'est une estimation, pas le chiffre d'Anthropic. Si vous fixez un budget (ligne « Token budget » de `state.md`), Claude vous prévient à 80 % ; à 100 %, il demande avant de lancer un sous-agent et vous propose d'étendre le budget.
+- **Démarrage.** Au début de chaque session, le projet actif et son `state.md` sont donnés à Claude, pour reprendre exactement où l'étude s'est arrêtée.
+
 Le script de contrôle est `scripts/hooks/guard.py`. Claude Code le lance avant chaque outil de fichiers, chaque commande shell et chaque clic dans le navigateur. C'est un filet, pas un mur : il lit le texte de la commande, donc un chemin construit pendant l'exécution (une variable, un script écrit avant, un `cd` dans une commande précédente) peut lui échapper.
 
 ## Ce qui est partagé et ce qui reste privé
@@ -180,6 +187,8 @@ Le script de contrôle est `scripts/hooks/guard.py`. Claude Code le lance avant 
 - La recherche web de Claude Code ne peut pas choisir de pays. Pour les prix et catalogues d'un autre pays, un VPN de votre côté peut être nécessaire. L'outil vous le dira.
 
 ## Contribuer
+
+Si vous commitez à la main, activez une fois le contrôle des fichiers privés : `git config core.hooksPath scripts/git-hooks`. Il refuse un commit qui contient des données privées.
 
 La conception n'est pas encore finie. Chaque modification du dépôt met à jour ce README dans le même commit.
 
