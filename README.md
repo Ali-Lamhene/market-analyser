@@ -4,7 +4,7 @@ Une étude de marché guidée, pour les personnes qui ne sont pas du marketing, 
 
 Vous tapez une commande, vous expliquez votre projet, et Claude vous guide pas à pas jusqu'à une étude de marché complète : taille du marché, clients et personas, concurrents, demande, canaux marketing (gratuits et payants), risques, modèle économique, et un plan d'action marketing avec des textes publicitaires et des prompts pour les outils d'image ou de vidéo par IA. L'étude finale est un rapport HTML, lisible hors ligne ou imprimable.
 
-> **État : début de la construction.** La conception est validée. Déjà en place : les permissions décrites dans [Permissions](#permissions-déjà-en-place), `CLAUDE.md` (les règles de chaque agent et le rôle du guide) et les trois agents (`.claude/agents/` : chercheur, contradicteur, créatif). Les commandes et les fiches de modules ne sont pas encore écrites : `CLAUDE.md` décrit donc des commandes qui n'existent pas encore. Ce README décrit comment l'outil fonctionnera. Il est mis à jour à chaque modification du dépôt.
+> **État : début de la construction.** La conception est validée. Déjà en place : les permissions décrites dans [Permissions](#permissions-déjà-en-place), `CLAUDE.md` (les règles de chaque agent et le rôle du guide) les trois agents (`.claude/agents/` : chercheur, contradicteur, créatif) et les 11 commandes (`.claude/skills/`). Les fiches de modules, les modèles de fichiers (`templates/`), `knowledge/`, le script `verifier` et le générateur du rapport ne sont pas encore écrits : les commandes ne peuvent donc pas encore mener une étude jusqu'au bout. Ce README décrit comment l'outil fonctionnera. Il est mis à jour à chaque modification du dépôt.
 
 ## Pourquoi cet outil
 
@@ -104,7 +104,7 @@ Le rapport commence par l'état de l'étude (complète, utilisable ou incomplèt
 
 Chaque projet a son propre dossier privé. `/new-project` en crée un, `/projects` les liste, et `/switch <projet>` change le projet actif. Les données ne passent jamais d'un projet à l'autre.
 
-### Commandes prévues
+### Commandes
 
 | Commande | Rôle |
 |---|---|

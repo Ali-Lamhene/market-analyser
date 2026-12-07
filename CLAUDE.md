@@ -13,7 +13,7 @@ Everything in this file applies to the main agent. Sections marked **all agents*
 - `templates/`: file templates for a project.
 - `scripts/`: `verifier`, report generator, hooks.
 - `projects/<project>/`: private project data, never committed. `projects/.active` names the active project.
-- `user/`: private user files (glossary), never committed.
+- `user/`: private user files (profile from the welcome, glossary), never committed.
 - `CLAUDE.local.md`: personal rules of the person running the tool, never committed. Follow it when present.
 
 ## 2. Rules for all agents

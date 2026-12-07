@@ -1,0 +1,78 @@
+---
+name: run
+description: Run or re-run one module of the market study (targeted re-run by default, full on request). Checks upstream modules, announces the cost, launches the subagent, reviews its draft, has it challenged, merges the register and presents it. Use for /run <module>, or when the user asks to do or redo a part of the study.
+argument-hint: <module> [full]
+---
+
+# /run $ARGUMENTS
+
+You are the main agent. This procedure is also used by `/study` for every module of a wave.
+
+## 1. Check
+
+1. Name the active project and read `state.md` and `decisions.md` (R20).
+2. The module must exist in `modules/`. Otherwise list the 19 modules, translated, and ask.
+3. Read `modules/<module>.md`.
+   - **Applies?** (section 2 of the sheet). If not, mark it `skipped` with the reason in `state.md` and say so.
+   - **Upstream modules** (section 3 of the sheet): each must be `validated`, or `skipped` because not applicable. A module skipped by choice blocks. If one is missing, say which and why it matters, and propose to do it first. Never start the module.
+4. Re-run: say why (user request, field work, task done, new input, changed upstream). Default is a targeted re-run (complete and fix only what is concerned). Full re-run only if the user asks (`full`).
+
+## 2. Announce and get consent (R19)
+
+- Version: `v<n+1>` (or `v1`). Open a study version if none is open, and note it in `state.md`.
+- Cost: number of subagents (1 researcher by default, up to 3 if the sheet allows a split, without overlap), effort from the sheet adjusted by `framing` (several countries, marketplace, regulated sector), challenge included.
+- High effort: give a 3-line research plan, so the user can correct it before tokens are spent.
+- Wait for consent.
+
+## 3. Launch
+
+Who does the work:
+- `framing`: you, in dialogue with the user. Fill `brief.md` from `templates/`. Light challenge after.
+- `creatives`: the `creative` subagent.
+- Every other module: the `researcher` subagent, one per module or per part.
+
+The instructions always contain the R17 contract:
+- path of `brief.md`, country, languages;
+- what is already known: upstream registers, the `intake` extracts for this module, `searches.md`; for a re-run, the previous register, the reason and what must change;
+- the questions of the module sheet;
+- the output template: `templates/draft.md` plus the mandatory sections of the sheet for this pass, and conditional sections triggered by `framing`;
+- the `knowledge/` files listed in the sheet;
+- the budget: maximum pages and searches;
+- the file to write: `research/<module>/v<n>.md` (or `v<n>-<part>.md`).
+
+Set the module `in-progress` in `state.md`, with the current step.
+
+## 4. Review (R9)
+
+When the draft arrives:
+1. All mandatory sections and the 11 common sections are filled, or say "nothing to report".
+2. Every figure used in a conclusion matches its quote.
+3. Fetch a sample of sources again yourself (at least 3, or all if fewer).
+4. Run `scripts/verifier` when it exists. If it blocks, send the draft back.
+Send back to the subagent what fails, with the precise point.
+
+## 5. Challenge
+
+Follow `.claude/skills/challenge/SKILL.md`. Not for `intake`. Light for `framing`. Status `challenged`.
+
+## 6. Merge (R15, R16)
+
+Only you write these files:
+- `registers/<module>/v<n>.md` (exceptions: `framing` → `brief.md`; `plan` and `creatives` → also `marketing/v<n>/`; `synthesis` → `versions/v<n>.md` draft section);
+- `sources.md`, `searches.md` (queries listed at the end of the draft);
+- `user-tasks.md` (proposed tasks, with why and how, R7);
+- conflicts kept with both values, never overwritten.
+
+Then set the status `to-validate`. Any downstream module already done becomes `to-review`, with the cause. Never re-run it automatically.
+
+## 7. Present
+
+One module at a time (R1):
+1. The summary first (5 sentences maximum, bad news first).
+2. Then say how many detail points there are, and give them one at a time: results, what goes against the project, every challenger point counted and not softened (R18), open questions, user tasks.
+3. Explain every technical word not in `user/glossary.md`, then add it there (R8).
+4. The user validates, contests or asks for a re-run.
+   - Validated: status `validated` with version and date in `state.md`; user decisions in `decisions.md` with the date.
+   - Contested: note the user's correction as *declared by the user*, propose a targeted re-run or a `/challenge`.
+
+Update the current step in `state.md` after each stage.
