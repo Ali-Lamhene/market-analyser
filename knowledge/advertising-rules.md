@@ -10,6 +10,7 @@ Read by `channels`, `risks` and `creatives`.
 - Every rule below is *sourced* only for the access date shown. Rules change often.
 - Before using a rule in a register or an ad: open the official page again, note the new access date, and quote it.
 - If a page is marked "not readable" below, any rule about it is *unknown* until someone reads it in a browser.
+- Meta pages cannot be read with a plain fetch (text loaded by scripts). A subagent without browser tools leaves the rule *unknown* and asks the main agent, who reads the page in the browser.
 - Not legal advice. A regulated sector (health, finance, gambling, alcohol, minors, politics) needs a check by a professional of the target country.
 - Every platform section ends with the same warning: **to be checked again before use; not legal advice.**
 
@@ -18,22 +19,34 @@ Read by `channels`, `risks` and `creatives`.
 - Each platform has a general policy, plus restricted categories with extra conditions (certification, approved countries, adult-only targeting).
 - Restricted on all four platforms read: alcohol, gambling, health and medicines, financial products. Political ads: restricted on Google and Meta, prohibited on LinkedIn (see below).
 - Each platform also asks the advertiser to follow local law. The platform rule is a minimum, not a permission.
-- AI-generated content: Google and TikTok have dated ad-label rules; Meta requires disclosure for social issue, election and political ads "in certain cases"; no AI rule found in the LinkedIn ad policy.
+- AI-generated content: Google and TikTok have dated ad-label rules; Meta labels AI-made ads automatically, lets advertisers declare AI use in some regions (Europe included), and requires disclosure for realistic AI media in social issue, election and political ads; no AI rule found in the LinkedIn ad policy.
 
 ## Meta (Facebook, Instagram)
 
-**Pages not readable on 2026-12-07.** The Transparency Center pages load their text with scripts. The fetch tool and a plain download returned only the title. The browser extension was not connected. Rules from these pages are *unknown* until read in a browser.
+**Read in a browser on 2026-12-07.** These pages load their text with scripts: a plain fetch returns only the title. Read them with the browser's page-text tool. The pages were shown in French (browser language); quotes are the exact French text, with an English summary.
 
-| Page | URL | Status on 2026-12-07 |
-|---|---|---|
-| Introduction to the Advertising Standards | https://transparency.meta.com/policies/ad-standards/ | title only, not readable |
-| Alcohol | https://transparency.meta.com/policies/ad-standards/restricted-goods-services/alcohol/ | title only, not readable |
-| Financial and Insurance Products and Services | https://transparency.meta.com/policies/ad-standards/restricted-goods-services/financial-services/ | title only, not readable |
-| Health and Wellness | https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/ | title only, not readable |
-| Ads about Social Issues, Elections or Politics | https://transparency.meta.com/policies/ad-standards/SIEP-advertising/SIEP/ | title only, not readable |
-| Transparency for AI-Generated Media | https://transparency.meta.com/enforcement/taking-action/transparency-for-ai-generated-media/ | title only, not readable |
-| How AI-generated images in ads are identified and labeled | https://www.meta.com/help/artificial-intelligence/355108217670024/ | cookie notice only, not readable |
-| Other restricted categories (search result, not opened) | gambling-games, dating-ads, drugs-pharmaceuticals under `/policies/ad-standards/restricted-goods-services/` | not read |
+- **Meta Advertising Standards, overview**, https://transparency.meta.com/policies/ad-standards/, accessed 2026-12-07 (French version). One page, with every category and a link per category.
+  - General: the advertiser must follow local law and, where they exist, advertising self-regulation codes. Quote: « toutes les lois et réglementations locales et, le cas échéant, les codes d'autorégulation en matière de publicité ».
+  - Alcohol: local law, age and country targeting; some countries banned. Quote: « Le critère minimal est que les publicités ne doivent pas cibler les personnes de moins de 18 ans. »
+  - Health and wellness: diet, health, weight-loss products, cosmetics and cosmetic procedures target 18+ only. Quote: « Les publicités faisant la promotion ou vendant des produits ou services diététiques, de santé ou axés sur la perte de poids doivent être adressées aux personnes de 18 ans et plus. » The principles also ban content that creates a negative self-image to sell diet, weight-loss or health products.
+  - Financial and insurance: credit cards, loans, insurance target 18+; no direct request for personal or financial data in the ad; regulator authorisation where required. Quote: « doivent s'adresser à des personnes de 18 ans ou plus et ne doivent pas demander directement la saisie d'informations personnelles identifiables ».
+  - Special ad category: advertisers in or targeting the US, Canada or some European regions, for financial products, housing or employment, must declare a special ad category and use approved targeting.
+  - Crypto exchanges and related services: prior written authorisation.
+  - Online gambling and games with money stakes: prior written authorisation; never under 18. Quote: « ne sont autorisées que sous réserve de notre autorisation écrite préalable ».
+  - Dating services: prior written authorisation and targeting rules.
+  - Tobacco, nicotine, e-cigarettes, weapons: prohibited. Drugs and pharmaceuticals: specific rules (detail page not read).
+  - Personal attributes: an ad must not assert or imply a person's attributes (ethnicity, religion, age, sexual orientation, health, financial vulnerability, criminal record, name…). This matters for copy written with "you": "Are you in debt?" may break it (*hypothesis*, to check on the detail page).
+  - Relevance: the products in the ad must match the landing page.
+  - Branded content: must use the branded content tool.
+  - Social issue, election or political ads: allowed only with Meta's authorisation process and local law.
+  - EU (Digital Services Act): each ad must name the beneficiary and the payer (full legal names).
+  - "These rules may change at any time and without notice."
+- **About AI info on ads created or edited with generative AI tools**, https://www.facebook.com/business/help/1010479435004531, accessed 2026-12-07 (French version).
+  - Meta labels automatically ads made or significantly edited with its own generative AI tools, or detected (for example through C2PA metadata) as made with third-party tools such as Photoshop or DALL-E. The label sits in the three-dot menu, "About this ad".
+  - In some regions (Europe, California, New York, India, Taiwan, South Korea) the advertiser may be able to declare AI use; the mention then appears next to "Sponsored". Quote: « À l'heure actuelle, ces régions comprennent la région Europe, la Californie, New York, l'Inde, Taïwan et la Corée du Sud. »
+  - Social issue, election or political ads: the advertiser must disclose realistic image, video or audio created or edited with AI. Quote: « Les annonceurs doivent indiquer si une publicité portant sur un enjeu social, électoral ou politique contient une image, une vidéo ou un audio qui semble réaliste, mais qui a été créé ou retouché à l'aide d'outils d'IA. »
+
+Not read on 2026-12-07 (detail pages of each category: allowed claims in health, list of countries where alcohol ads are banned, pharmaceuticals). Level *unknown* for those details: open the category's "En savoir plus" link when a project needs it.
 
 Readable official Meta pages (newsroom), accessed 2026-12-07:
 
@@ -47,8 +60,6 @@ Readable official Meta pages (newsroom), accessed 2026-12-07:
 - **Updates to Ads About Social Issues, Elections or Politics**, https://www.facebook.com/business/news/updates-to-ads-about-social-issues-elections-or-politics (2019-06-10).
   - Covers: authorisation and "Paid for by" disclaimer for these ads. Old page: check the current rule.
   - Quote: "will require the advertiser to complete the authorizations process and disclose a "Paid for by" disclaimer".
-
-Minors, alcohol, finance, health, dating on Meta: search-result summaries mention adult-only targeting (18+) for several categories. This is **not sourced** (summaries, not the page text). Level: *unknown* until the pages above are read.
 
 To be checked again before use; not legal advice.
 
@@ -144,7 +155,6 @@ Search tips:
 
 ## Pages that failed on 2026-12-07
 
-- All Meta Transparency Center pages listed above: only the title was returned (text loaded by scripts).
-- Meta Help Center page on AI labels in ads: cookie notice only.
+- Meta Transparency Center and Meta help pages with a plain fetch: only the title or a cookie notice (text loaded by scripts). Fixed by reading them in a browser the same day (see Meta section).
 - Meta Business help page "About Meta Advertising Standards" (https://www.facebook.com/business/help/488043719226449): title only.
 - Earlier guess https://transparency.meta.com/policies/ad-standards/restricted-goods-services/ : HTTP 404.
