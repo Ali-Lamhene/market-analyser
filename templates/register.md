@@ -15,7 +15,7 @@
 <!-- 0 to 3 bullets, each with its level. -->
 
 ### Chiffres clés
-<!-- 3 to 5 bullets: label : value with unit *level*. -->
+<!-- 3 to 5 bullets: label : value with unit *level*. Only figures for the project's own area and need (R14). National or generic figures, if useful, go in one last bullet starting « Indication, France entière : » (translated). -->
 
 ### Ce que vous devez faire
 <!-- Task numbers from user-tasks.md, and the questions or choices to settle with the main agent. -->

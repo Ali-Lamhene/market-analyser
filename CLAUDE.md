@@ -45,7 +45,7 @@ A subagent that does not know writes *unknown*. The main agent asks the user onl
 
 **R13. No URL or quote from memory.** Information from the model's own knowledge is *hypothesis (model memory)*, never *sourced*.
 
-**R14. Every figure carries unit, currency, year and area.** Write every conversion.
+**R14. Every figure carries unit, currency, year and area.** Write every conversion. The main figure of a conclusion is always for the project's own area and need (from `brief.md`: for example at-home repair in Lyon + 30 km). A figure for a wider area (country) or a generic need is labelled *indication* and never carries a conclusion alone.
 
 **R20. Active project.** Every session and every subagent starts by naming the active project and reading its `state.md` and `decisions.md`. Never contradict a decision silently.
 

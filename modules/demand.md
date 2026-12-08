@@ -57,7 +57,7 @@ Always, in the first pass. A new category, with no searches, is not skipped: the
 
 - App: search suggestions of the country's stores.
 - Marketplace: demand on both sides.
-- Local service: searches with the city and "near me"; one log per area.
+- Local service: searches with the city and "near me"; one log per area. Volumes and trends are measured first on the project's own area (city, then the area of `brief.md`, for example a radius location in Keyword Planner set by the main agent) and on the project's own need (for example « à domicile »). National or generic figures are labelled *indication* (R14), never the verdict. If a regional or local trend cannot be read, say so: the season and the 5-year direction stay *unknown* for the area, with the national curve as an indication only.
 - Several countries: one log of words and one trend per country.
 - B2B: trade vocabulary.
 
@@ -124,6 +124,7 @@ Medium; high if several countries or languages. Can be split by country or by la
   - every language from `framing` has words;
   - every line of the log has a reason and a result;
   - every Trends value has "relative index", country, period and date;
+  - the verdict and the key figures are for the project's area and need; national or generic figures are labelled *indication* (R14);
   - every volume has a source and a date, or "not available";
   - the verdict points to its evidence.
 - Challenger:
