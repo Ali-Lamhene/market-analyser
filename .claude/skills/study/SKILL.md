@@ -17,7 +17,8 @@ First launch = `user/profile.md` does not exist. This is a welcome, not a module
    - their level in marketing (none, some, professional);
    - how they want to work: explanations of technical words yes or no (rule 8 can be lifted), one point at a time or everything at once (rule 1 can be lifted).
 3. Write the answers in `user/profile.md` (language, level, lifted rules, date). Create `user/glossary.md` empty if missing.
-4. Propose `/new-project`.
+4. Check the tools the study needs: run `python3 scripts/report/generate.py --check`. If Python itself is missing, or a library is missing, say what it is for (the HTML pages of the study, made on the computer at no cost), and propose to install it for the user: `python3 -m pip install --user -r requirements.txt`. Installing Python itself may need an administrator password: the user types that command, never the agent (R6). Without them the study still runs, but without HTML pages; note a task in `user-tasks.md` once a project exists.
+5. Propose `/new-project`.
 
 ## 2. Resume
 
@@ -27,7 +28,7 @@ First launch = `user/profile.md` does not exist. This is a welcome, not a module
 3. Name the active project (R20). Read its `state.md`, `decisions.md`, the last entry of `journal.md` and the open items of `user-tasks.md`.
 4. Tell the user, as counted points, one at a time:
    - where we are: current step from `state.md`, current pass, open study version if any;
-   - what changed since last time: tasks done, files dropped in `inputs/` (compare with the `intake` register), modules `to-review` and why;
+   - what changed since last time: tasks done, files dropped in `inputs/` (compare with the `intake` register), modules `to-review` and why, open comments in `comments.md`;
    - the "set aside" list, only if its time has come;
    - the proposed next step (section 3).
 

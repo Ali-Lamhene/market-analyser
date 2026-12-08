@@ -37,6 +37,15 @@ def main():
         return
     if len(state) > MAX_CHARS:
         state = state[:MAX_CHARS] + "\n[... cut: read the full file]"
+    comments = os.path.join(root, "projects", project, "comments.md")
+    try:
+        with open(comments, encoding="utf-8") as f:
+            n_open = sum(1 for line in f if line.rstrip().endswith("| open |"))
+    except OSError:
+        n_open = 0
+    if n_open:
+        print(f"market-analyser: {n_open} open comment(s) from the HTML page in "
+              f"projects/{project}/comments.md: read them first (/run, section 8).")
     print(f"market-analyser: active project '{project}'. Read decisions.md before acting (R20).\n"
           f"Content of projects/{project}/state.md:\n\n{state}")
 

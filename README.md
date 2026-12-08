@@ -98,6 +98,8 @@ Le rapport HTML est votre écran de travail : vous n'avez pas à lire les fichie
 - **La méthode de chaque module**, en quelques lignes simples : où Claude a cherché, dans quelles langues, ce qu'il n'a pas pu voir, pourquoi il s'est arrêté. Vous pouvez la commenter pour recadrer.
 - **Rapport figé.** Quand vous dites avoir fini (`/done`), une photo est faite. Elle ne change plus.
 
+Les pages sont dans `projects/<projet>/report/` : `work.html` (vue de travail) et `v<n>.html` (rapports figés). Elles s'ouvrent d'un double-clic, hors ligne, et s'impriment en PDF. Pour commenter depuis la page : `python3 scripts/report/serve.py`, puis ouvrir http://127.0.0.1:8765/. Les commentaires vont dans `projects/<projet>/comments.md`.
+
 Le rapport commence par l'état de l'étude (complète, utilisable ou incomplète), la décision recommandée (« ne pas lancer » est toujours envisagé), puis les preuves et le plan d'action. Chaque chiffre porte un badge de fiabilité. Les modules pas encore faits ou à revoir sont affichés comme tels, pour que vous voyiez les trous.
 
 ### Plusieurs projets
@@ -182,6 +184,7 @@ Le script de contrôle est `scripts/hooks/guard.py`. Claude Code le lance avant 
 ## Prérequis
 
 - [Claude Code](https://code.claude.com/docs).
+- Python 3 et 3 bibliothèques pour les pages HTML (PyYAML, Jinja2, markdown-it-py) : `python3 -m pip install --user -r requirements.txt`. Au premier `/study`, Claude vérifie et propose de les installer pour vous. La bibliothèque de graphiques (Chart.js, licence MIT) est déjà copiée dans `vendor/`.
 - Optionnel mais recommandé : l'extension Claude in Chrome. Elle permet de lire les pages qui bloquent la lecture automatique ou qui sont construites en JavaScript (bibliothèques de publicités, par exemple), et, avec votre accord, des données de vos propres comptes (Facebook, LinkedIn, estimation d'audience Meta). Sans elle, l'étude reste possible : chaque module dit ce qu'il n'a pas pu voir.
 - Optionnel : [reddit-reader](https://github.com/aebrer/reddit-reader) (licence MIT), pour lire Reddit. Claude vous demande la permission avant de l'installer.
 - La recherche web de Claude Code ne peut pas choisir de pays. Pour les prix et catalogues d'un autre pays, un VPN de votre côté peut être nécessaire. L'outil vous le dira.

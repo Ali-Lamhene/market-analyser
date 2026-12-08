@@ -67,9 +67,12 @@ Only you write these files:
 
 Then set the status `to-validate`. Any downstream module already done becomes `to-review`, with the cause. Never re-run it automatically.
 
+Check that the YAML block of the register parses (the working view shows "Bloc de données illisible" otherwise), then regenerate the working view: `python3 scripts/report/generate.py work`. It costs no tokens.
+
 ## 7. Present
 
 One module at a time (R1):
+0. Give the working view: `projects/<project>/report/work.html`. Say the user can read it or not, as they like. To comment from the page, they run `python3 scripts/report/serve.py` and open http://127.0.0.1:8765/ (the first time, give this one step at a time, R23).
 1. The summary first (5 sentences maximum, bad news first).
 2. Then say how many detail points there are, and give them one at a time: results, what goes against the project, every challenger point counted and not softened (R18), open questions, user tasks.
 3. Explain every technical word not in `user/glossary.md`, then add it there (R8).
@@ -77,4 +80,8 @@ One module at a time (R1):
    - Validated: status `validated` with version and date in `state.md`; user decisions in `decisions.md` with the date.
    - Contested: note the user's correction as *declared by the user*, propose a targeted re-run or a `/challenge`.
 
-Update the current step in `state.md` after each stage.
+Update the current step in `state.md` after each stage, and regenerate the working view after each status change.
+
+## 8. Comments from the page
+
+`comments.md` holds what the user wrote from the working view (written only by `scripts/report/serve.py`). Read the open ones at the start of each step. Treat each as a message from the user: a correction is *declared by the user* and goes into a new module version (targeted re-run); a question gets an answer in the chat. Then set its Status to `treated <date> (<module> v<n>)`. Never delete a line.
