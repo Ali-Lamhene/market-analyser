@@ -90,3 +90,31 @@ table.matrix td { height: 64px; min-width: 90px; }
   details > * { display: block; }
   .module, .visual { break-inside: avoid-page; }
 }
+
+/* Reader-first layout (2026-12-08) */
+.decision, .next { border-radius: 10px; padding: 12px 16px; margin: 12px 0; font-size: 16px; }
+.decision { background: #f3f0ff; border: 1px solid #d8ccff; }
+.next { background: #eef4ff; border: 1px solid #b6d0ff; }
+.decision > span, .next > span, .progress-w > span { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
+.decision p { margin: 4px 0; }
+.progress { display: flex; height: 26px; border-radius: 13px; overflow: hidden; border: 1px solid var(--line); font-size: 12px; margin-top: 4px; }
+.pg { display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; padding: 0 6px; min-width: 24px; }
+.pg-validated { background: #aceebb; } .pg-to-validate, .pg-challenged { background: #fde68a; }
+.pg-to-review { background: #f5b5ae; } .pg-in-progress, .pg-waiting-user { background: #b6d0ff; }
+.pg-skipped { background: #e5e7eb; color: var(--muted); } .pg-not-started { background: var(--soft); color: var(--muted); }
+.alerts li { font-size: 15px; }
+.problems { background: #fdecea; border-radius: 8px; padding: 6px 12px; font-size: 13px; }
+.reader { display: grid; gap: 10px; margin: 10px 0; }
+.rd { border-radius: 8px; padding: 8px 14px; border-left: 5px solid var(--line); background: var(--soft); }
+.rd-h { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.rd-b p, .rd-b ul { margin: 4px 0; } .rd-b li { margin: 3px 0; }
+.rd-verdict { border-color: var(--accent); background: #f3f6ff; font-size: 16px; }
+.rd-bad { border-color: var(--warn); background: #fdf2f1; }
+.rd-good { border-color: var(--sourced); background: #f0faf2; }
+.rd-figures { border-color: var(--estimate); background: #fffbea; }
+.rd-todo { border-color: var(--hypothesis); background: #faf5ff; }
+.lvl { font-size: 12px; padding: 1px 7px; }
+details.proofs, details.journal { margin-top: 14px; }
+details.journal > summary { color: var(--muted); font-weight: 500; font-size: 13px; }
+.sub-d { margin: 6px 0 6px 16px; } .sub-d > summary { font-weight: 500; }
+.later { font-size: 13px; }

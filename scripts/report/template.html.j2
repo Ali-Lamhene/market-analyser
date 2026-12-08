@@ -26,10 +26,28 @@
       {% for c in m.comments %}<li><span class="muted">{{ c.id }} · {{ c.date }}</span> « {{ c.excerpt }} » : {{ c.text }}</li>{% endfor %}
     </ul></div>
     {% endif %}
+    {% for p in m.problems %}<p class="err">{{ p }}</p>{% endfor %}
+    {% if m.reader %}
+    <div class="reader c">
+      {% for key in ["verdict", "bad", "good", "figures", "todo"] %}{% if m.reader[key] %}
+      <div class="rd rd-{{ key }}"><div class="rd-h">{{ w.reader[key] }}</div><div class="rd-b">{{ m.reader[key] | safe }}</div></div>
+      {% endif %}{% endfor %}
+    </div>
+    {% if m.visuals %}<div class="visuals c">{{ m.visuals | safe }}</div>{% endif %}
+    {% if m.reader.words %}<details class="c words"><summary>{{ w.reader.words }}</summary>{{ m.reader.words | safe }}</details>{% endif %}
+    <details class="proofs"><summary>{{ w.proofs }} <span class="muted">({{ m.file }})</span></summary>
+      {% if m.summary %}<details class="c sub-d"><summary>{{ w.summary_long }}</summary>{{ m.summary | safe }}</details>{% endif %}
+      {% for s in m.proofs %}<details class="c sub-d"><summary>{{ s.heading }}</summary>{{ s.html | safe }}</details>{% endfor %}
+      {% if m.data %}<details class="c sub-d"><summary>{{ w.data.format(n=m.data_n) }}</summary>{{ m.data | safe }}</details>{% endif %}
+    </details>
+    {% if m.journal %}<details class="journal"><summary>{{ w.journal }}</summary><div class="c">{{ m.journal | safe }}</div></details>{% endif %}
+    {% else %}
     {% if m.summary %}<div class="summary c">{{ m.summary | safe }}</div>{% endif %}
     {% if m.visuals %}<div class="visuals c">{{ m.visuals | safe }}</div>{% endif %}
     <details class="c"><summary>{{ w.details }} <span class="muted">({{ m.file }})</span></summary>{{ m.details | safe }}</details>
     {% if m.data %}<details class="c"><summary>{{ w.data.format(n=m.data_n) }}</summary>{{ m.data | safe }}</details>{% endif %}
+    {% if m.journal %}<details class="journal"><summary>{{ w.journal }}</summary><div class="c">{{ m.journal | safe }}</div></details>{% endif %}
+    {% endif %}
   {% endif %}
 </section>
 {%- endmacro %}
@@ -49,16 +67,19 @@
   <p class="kind">{% if mode == "work" %}{{ w.work_title }}{% else %}{{ w.frozen_title }} v{{ n }}{% endif %} · {{ w.generated }} {{ generated }}</p>
   <h1>{{ project }}</h1>
   <p class="modenote">{% if mode == "work" %}{{ w.work_note }}{% else %}{{ w.frozen_note.format(v=n) }}{% endif %}</p>
-  <div class="facts">
-    <div><span>{{ w.state }}</span><b>{{ study_state }}</b></div>
-    <div><span>{{ w.version }}</span><b>{% if mode == "work" %}{{ state.open or "—" }}{% else %}v{{ n }}{% endif %}</b></div>
-    {% if mode == "work" %}<div class="wide"><span>{{ w.step }}</span><small>{{ state.step }}</small></div>{% endif %}
+  <div class="decision"><span>{{ w.decision }}</span>{% if decision %}{{ decision | safe }}{% else %}<b>{{ w.no_decision }}</b>{% endif %}</div>
+  {% if mode == "work" and state.reader_step %}<div class="next"><span>{{ w.next }}</span><b>{{ state.reader_step }}</b></div>{% endif %}
+  <div class="progress-w"><span>{{ w.progress }} : {{ w.progress_n.format(d=done_n, t=total_n) }} · {{ w.version }} {% if mode == "work" %}{{ state.open or "—" }}{% else %}v{{ n }}{% endif %} · {{ study_state }}</span>
+    <div class="progress">{% for p in progress %}<div class="pg pg-{{ p.status }}" style="flex: {{ p.n }}" title="{{ p.label }} : {{ p.names }}">{{ p.n }} {{ p.label }}</div>{% endfor %}</div>
   </div>
   <div id="cm-banner" class="cm-banner"></div>
 
   <h2>{{ w.alerts }}</h2>
-  {% if alerts %}<ul class="alerts">{% for a in alerts %}<li class="al-{{ a.level }}">{{ a.text }}</li>{% endfor %}</ul>
+  {% if alerts %}<ul class="alerts">{% for a in alerts[:3] %}<li class="al-{{ a.level }}">{{ a.text }}</li>{% endfor %}</ul>
+  {% if alerts | length > 3 %}<details><summary>{{ w.more_alerts.format(n=alerts|length - 3) }}</summary>
+  <ul class="alerts">{% for a in alerts[3:] %}<li class="al-{{ a.level }}">{{ a.text }}</li>{% endfor %}</ul></details>{% endif %}
   {% else %}<p>{{ w.no_alert }}</p>{% endif %}
+  {% if problems %}<details open class="problems"><summary>{{ w.problems }} ({{ problems | length }})</summary><ul>{% for p in problems %}<li>{{ p }}</li>{% endfor %}</ul></details>{% endif %}
 
   {% if kpi %}
   <h2>{{ w.kpi }}</h2>
@@ -69,7 +90,7 @@
   </div>
   {% endif %}
 
-  {% if identity %}<h2>{{ w.identity }}</h2><div class="identity c">{{ identity | safe }}</div>{% endif %}
+  {% if identity %}<details><summary>{{ w.identity }}</summary><div class="identity c">{{ identity | safe }}</div></details>{% endif %}
 
   <p class="legend">{{ w.legend }} {% for l in levels %}<span class="lvl lvl-{{ l }}">{{ labels.levels[l] }}</span> {% endfor %}<br><small>{{ w.legend_chart }}</small></p>
 </header>
@@ -82,18 +103,20 @@
 <section class="chapter" id="ch-{{ ch.id }}">
   <h2>{{ loop.index + 1 }}. {{ ch.name }}</h2>
   {% for m in ch.modules %}{{ module_block(m) }}{% endfor %}
+  {% if ch.later %}<p class="muted later">{{ w.later.format(m=ch.later) }}</p>{% endif %}
 </section>
 {% endfor %}
 
 <section class="chapter" id="ch-uncertain">
   <h2>{{ chapters | length + 2 }}. {{ labels.chapters.uncertain }}</h2>
-  <p class="muted">{{ w.uncertain_intro }}</p>
-  <div class="c">{{ uncertain | safe if uncertain else w.none }}</div>
+  <details><summary>{{ w.uncertain_intro }}</summary>
+  <div class="c">{{ uncertain | safe if uncertain else w.none }}</div></details>
 </section>
 
 <section class="chapter" id="ch-tasks">
   <h2>{{ chapters | length + 3 }}. {{ labels.chapters.tasks }}</h2>
   <div class="c tasks">{{ tasks_html | safe if tasks_html else w.none }}</div>
+  {% if tasks_done %}<details><summary>{{ w.tasks_done }}</summary><div class="c tasks">{{ tasks_done | safe }}</div></details>{% endif %}
 </section>
 
 <section class="chapter" id="ch-annex">

@@ -60,14 +60,14 @@ Follow `.claude/skills/challenge/SKILL.md`. Not for `intake`. Light for `framing
 ## 6. Merge (R15, R16)
 
 Only you write these files:
-- `registers/<module>/v<n>.md`, from `templates/register.md` (exceptions: `framing` → `brief.md`; `plan` and `creatives` → also `marketing/v<n>/`; `synthesis` → `versions/v<n>.md` draft section);
+- `registers/<module>/v<n>.md`, from `templates/register.md`, in the user's language, starting with section 0 « Pour le lecteur » (at most 150 words, fixed sub-headings, no result IDs, every figure with its level; new words added to `user/glossary.md`) (exceptions: `framing` → `brief.md`; `plan` and `creatives` → also `marketing/v<n>/`; `synthesis` → `versions/v<n>.md` draft section);
 - `sources.md`, `searches.md` (queries listed at the end of the draft);
-- `user-tasks.md` (proposed tasks, with why and how, R7);
+- `user-tasks.md` (proposed tasks, with why and how, R7), in the user's language;
 - conflicts kept with both values, never overwritten.
 
 Then set the status `to-validate`. Any downstream module already done becomes `to-review`, with the cause. Never re-run it automatically.
 
-Check that the YAML block of the register parses (the working view shows "Bloc de données illisible" otherwise), then regenerate the working view: `python3 scripts/report/generate.py work`. It costs no tokens.
+Check that the YAML block of the register parses (the working view shows "Bloc de données illisible" otherwise), then regenerate the working view: `python3 scripts/report/generate.py work`. It costs no tokens. Every `WARNING` it prints (missing section 0, visual without a type, unknown top-level key) must be fixed before presenting. Update « Next step for the reader » in `state.md` with the current step.
 
 ## 7. Present
 

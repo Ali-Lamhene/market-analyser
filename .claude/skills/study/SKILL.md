@@ -50,4 +50,4 @@ While a module is `waiting-user`, propose the modules that do not depend on it.
 
 If the user drifts (off-study, module whose upstream is missing, new idea in the middle of a step): say it simply, add the request to the "set aside" list of `state.md`, and come back to the current step (R23). The user stays in charge: if they insist, explain what it costs or blocks, then follow their choice. Dependencies stay blocking.
 
-Write the current step in `state.md` every time it changes.
+Write the current step in `state.md` every time it changes, and the « Next step for the reader » line (one plain sentence in the user's language, shown at the top of the working view).

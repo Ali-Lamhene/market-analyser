@@ -4,7 +4,7 @@
 
 <!--
 ## T1. <task>
-- **Status:** open / done / postponed / refused
+- **Status:** open / done / postponed / refused  <!-- written in the user's language, field names included (fr: Statut : ouverte / faite / reportée / refusée ; Pourquoi ; Comment ; Sert à ; Ajoutée ; Résultat) -->
 - **Why:** what it brings; what stays unknown without it
 - **How:** steps, or the tool sheet in knowledge/tools/
 - **Feeds:** <module>

@@ -127,11 +127,35 @@ TEXT = {
             "col_id": "ID", "col_old": "Avant", "col_new": "Après", "col_src": "Source",
             "none": "Rien à signaler.", "summary": "Résumé", "against": "Contre le projet",
             "draft_file": "Fichier", "challenge": "Contestation",
+            "reader": {"verdict": "Verdict", "bad": "Mauvaises nouvelles", "good": "Bonnes nouvelles",
+                       "figures": "Chiffres clés", "todo": "Ce que vous devez faire", "words": "Mots expliqués"},
+            "proofs": "Voir les preuves", "journal": "Journal technique (en-tête, recherches, réponses au contradicteur)",
+            "summary_long": "Résumé détaillé du chercheur",
+            "no_reader": "le bloc « Pour le lecteur » manque dans le registre.",
+            "visual_no_type": "bloc de données « {k} » sans type de dessin : à corriger dans le registre (visuals, avec type).",
+            "problems": "À corriger dans les fichiers",
+            "decision": "Décision", "no_decision": "Pas encore de décision : il manque la synthèse.",
+            "next": "Prochaine étape", "progress": "Avancement",
+            "progress_n": "{d} modules sur {t} commencés ou faits",
+            "more_alerts": "{n} autre(s) alerte(s)", "later": "À venir : {m}",
+            "tasks_done": "Tâches terminées ou refusées",
         },
     },
 }
 TEXT["en"] = TEXT["fr"]  # English labels can be added here; French is the only user language so far.
 
+SECTION_READER = re.compile(r"^(\d+\.\s*)?(pour le lecteur|for the reader)\b", re.I)
+SECTION_JOURNAL = re.compile(r"^(\d+\.\s*)?(header|en-tête|queries made|recherches faites|suspicious pages|pages suspectes|answers to the challenger|réponses au contradicteur)\b", re.I)
+# Sub-headings of the reader block (templates/register.md, section 0), in display order.
+READER_PARTS = [
+    ("verdict", r"verdict"),
+    ("bad", r"mauvaises? nouvelles?|bad news"),
+    ("good", r"bonnes? nouvelles?|good news"),
+    ("figures", r"chiffres? clés?|key figures"),
+    ("todo", r"ce que vous devez faire|à faire|what you must do"),
+    ("words", r"mots expliqués|words explained"),
+]
+VISUAL_TYPES = ("bar", "line", "scatter", "bubble", "funnel", "gantt", "table", "circles", "swot", "matrix", "timeline")
 SECTION_SUMMARY = re.compile(r"^(\d+\.\s*)?(summary|résumé)\b", re.I)
 SECTION_AGAINST = re.compile(r"^(\d+\.\s*)?against the project\b", re.I)
 SECTION_UNCERTAIN = re.compile(r"^(\d+\.\s*)?(not found|limits)\b", re.I)
@@ -244,8 +268,11 @@ def add_badges(htm, labels):
     return htm
 
 
-def render_md(md, labels):
+def render_md(md, labels, shift=0):
     htm = make_md().render(md)
+    if shift:
+        # Headings inside a module sit below the module title (h3).
+        htm = re.sub(r"<(/?)h([1-6])>", lambda m: f"<{m.group(1)}h{min(int(m.group(2)) + shift, 6)}>", htm)
     htm = add_badges(htm, labels)
     # Wide tables scroll inside their own box.
     htm = htm.replace("<table>", '<div class="tw"><table>').replace("</table>", "</table></div>")
@@ -307,6 +334,19 @@ def data_table(data, labels):
     return f'<div class="tw"><table class="data"><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
 
 
+def reader_block(body, labels):
+    """Split the reader block (section 0) into its named parts: {key: html}."""
+    parts = re.split(r"^### (.+)$", body, flags=re.M)
+    out = {}
+    for i in range(1, len(parts), 2):
+        name = parts[i].strip()
+        for key, pat in READER_PARTS:
+            if re.match(r"^(" + pat + r")\b", name, re.I):
+                out[key] = render_md(parts[i + 1], labels, shift=2)
+                break
+    return out
+
+
 def visual_html(v, idx, labels):
     """HTML for one entry of `visuals:`. Charts get a canvas and a JSON spec for report.js."""
     if not isinstance(v, dict):
@@ -366,7 +406,7 @@ def visual_html(v, idx, labels):
                         for e in v.get("events") or [])
         body = f'<ul class="timeline">{items}</ul>'
     else:
-        body = generic_yaml(v, labels)
+        return f'<p class="err">{labels["w"]["visual_no_type"].format(k=title or "?")}</p>'
     return f'<figure class="visual">{head}{body}{note}</figure>'
 
 
@@ -382,7 +422,7 @@ def load_state(pdir):
                             "status_raw": r[2], "version": r[3], "date": r[4], "note": r[5]}
     return {
         "md": md, "modules": status,
-        "step": field(md, "Current step"), "open": field(md, "Open study version"),
+        "step": field(md, "Current step"), "reader_step": field(md, "Next step for the reader"), "open": field(md, "Open study version"),
         "frozen": field(md, "Last frozen version"), "pass": field(md, "Pass"),
         "field_work": field(md, "Field work"),
     }
@@ -405,7 +445,7 @@ def load_tasks(pdir):
     tasks = []
     for b in blocks:
         title = b.splitlines()[0].strip()
-        st = re.search(r"\*\*Status:\*\*\s*(\S+)", b)
+        st = re.search(r"\*\*(?:Status|Statut)\s?:\*\*\s*(\S+)", b)
         tasks.append({"title": title, "status": st.group(1).lower() if st else "open", "md": "## " + b})
     return tasks
 
@@ -438,15 +478,20 @@ def build_module(pdir, module, mode, frozen_versions, state, comments, labels, c
            "status_label": labels["status"].get(st["status"], st["status"]), "note": st.get("note", ""),
            "kind": kind, "version": ver, "file": os.path.relpath(path, pdir) if path else "",
            "summary": "", "details": "", "against": "", "uncertain": "", "visuals": "", "data": "",
-           "kpi": [], "alerts": [], "yaml_error": "", "values": {},
+           "kpi": [], "alerts": [], "yaml_error": "", "values": {}, "reader": {}, "proofs": [], "journal": "",
+           "problems": [],
            "comments": [c for c in comments if c["module"] == module and c["status"].startswith("open")]}
     if not path:
         return out
     md, ytext = split_yaml(strip_comments(read(path) or ""))
     title, intro, sections = split_sections(md)
-    details = [render_md(intro, labels)] if intro.strip() else []
+    details = [render_md(intro, labels, shift=2)] if intro.strip() else []
+    journal = []
     for heading, body in sections:
-        h = render_md(body, labels)
+        if SECTION_READER.match(heading):
+            out["reader"] = reader_block(body, labels)
+            continue
+        h = render_md(body, labels, shift=2)
         if SECTION_SUMMARY.match(heading) and not out["summary"]:
             out["summary"] = h
             continue
@@ -454,8 +499,15 @@ def build_module(pdir, module, mode, frozen_versions, state, comments, labels, c
             out["against"] = h
         if SECTION_UNCERTAIN.match(heading):
             out["uncertain"] += f"<h5>{html.escape(heading)}</h5>{h}"
+        if SECTION_JOURNAL.match(heading):
+            journal.append(f'<section class="sub"><h4>{html.escape(heading)}</h4>{h}</section>')
+            continue
+        out["proofs"].append({"heading": heading, "html": h})
         details.append(f'<section class="sub"><h4>{html.escape(heading)}</h4>{h}</section>')
     out["details"] = "".join(details)
+    out["journal"] = "".join(journal)
+    if kind == "register" and not out["reader"]:
+        out["problems"].append(labels["w"]["no_reader"])
     if ytext:
         try:
             y = yaml.safe_load(ytext) or {}
@@ -472,11 +524,15 @@ def build_module(pdir, module, mode, frozen_versions, state, comments, labels, c
         vis = []
         for v in y.get("visuals") or []:
             counter[0] += 1
-            vis.append(visual_html(v, counter[0], labels))
-        for key, value in y.items():
-            if key in ("data", "visuals", "kpi", "alerts"):
+            if not isinstance(v, dict) or str(v.get("type", "")).lower() not in VISUAL_TYPES:
+                out["problems"].append(labels["w"]["visual_no_type"].format(
+                    k=html.escape(str(v.get("title", "?")) if isinstance(v, dict) else "?")))
                 continue
-            vis.append(f'<figure class="visual"><h4>{html.escape(str(key))}</h4>{generic_yaml(value, labels)}</figure>')
+            vis.append(visual_html(v, counter[0], labels))
+        for key in y:
+            if key not in ("data", "visuals", "kpi", "alerts", "identity"):
+                # Every visual goes in `visuals:` with a type (templates/register.md); no guessing.
+                out["problems"].append(labels["w"]["visual_no_type"].format(k=html.escape(str(key))))
         out["visuals"] = "".join(vis)
         out["kpi"] = [k for k in (y.get("kpi") or []) if isinstance(k, dict)]
         out["alerts"] = [a for a in (y.get("alerts") or []) if isinstance(a, dict)]
@@ -577,13 +633,29 @@ def build(project, mode, n=None):
     if not state["field_work"].lower().startswith("done"):
         alerts.append({"level": "info", "text": w["field"]})
     tasks = load_tasks(pdir)
-    open_tasks = [t for t in tasks if t["status"] in ("open", "postponed")]
+    open_tasks = [t for t in tasks if t["status"] in ("open", "postponed", "ouverte", "reportée")]
     if open_tasks:
         alerts.append({"level": "info", "text": w["tasks_open"].format(n=len(open_tasks))})
     open_comments = [c for c in comments if c["status"].startswith("open")]
     if open_comments:
         alerts.append({"level": "info", "text": w["comments_count"].format(n=len(open_comments))})
+    rank = {"blocking": 0, "warn": 1, "info": 2}
+    alerts.sort(key=lambda a: rank.get(a.get("level"), 3))
     kpi = [dict(k, module=d["name"]) for d in mods.values() for k in d["kpi"]]
+    problems = [f'{d["name"]} : {p}' for d in mods.values() for p in d["problems"]]
+    for p in problems:
+        print("WARNING " + html.unescape(p), file=sys.stderr)
+    # Progress: every module counted once, by status.
+    order = ["validated", "to-validate", "challenged", "to-review", "in-progress", "waiting-user", "skipped", "not-started"]
+    progress = []
+    for st_key in order:
+        names = [d["name"] for d in mods.values() if d["status"] == st_key]
+        if names:
+            progress.append({"status": st_key, "label": labels["status"].get(st_key, st_key), "n": len(names),
+                             "names": ", ".join(names)})
+    done_n = sum(1 for d in mods.values() if d["status"] not in ("not-started",))
+    synth = mods["synthesis"]
+    decision = synth["reader"].get("verdict", "") if synth["status"] == "validated" else ""
 
     brief = read(os.path.join(pdir, "brief.md")) or ""
     identity = ""
@@ -593,9 +665,12 @@ def build(project, mode, n=None):
 
     chapters = []
     for key, members in CHAPTERS:
-        chapters.append({"id": key, "name": labels["chapters"][key], "modules": [mods[m] for m in members]})
+        shown = [mods[m] for m in members if mods[m]["kind"] or mods[m]["status"] not in ("not-started",)]
+        later = [mods[m]["name"] for m in members if mods[m] not in shown]
+        chapters.append({"id": key, "name": labels["chapters"][key], "modules": shown, "later": ", ".join(later)})
     uncertain = "".join(f'<h4>{d["name"]}</h4>{d["uncertain"]}' for d in mods.values() if d["uncertain"])
-    tasks_html = "".join(render_md(t["md"], labels) for t in tasks)
+    tasks_html = "".join(render_md(t["md"], labels, shift=2) for t in tasks if t["status"] in ("open", "postponed", "ouverte", "reportée"))
+    tasks_done = "".join(render_md(t["md"], labels, shift=2) for t in tasks if t["status"] not in ("open", "postponed", "ouverte", "reportée"))
 
     sources = read(os.path.join(pdir, "sources.md")) or ""
     searches = read(os.path.join(pdir, "searches.md")) or ""
@@ -609,7 +684,8 @@ def build(project, mode, n=None):
         project=project, mode=mode, n=n, lang=lang, w=w, labels=labels, levels=LEVELS,
         generated=datetime.now().strftime("%Y-%m-%d %H:%M"),
         state=state, study_state=labels["state"][study_state(state, mods)],
-        alerts=alerts, kpi=kpi, identity=identity, chapters=chapters, mods=mods,
+        alerts=alerts, kpi=kpi, problems=problems, progress=progress, done_n=done_n,
+        total_n=len(mods), decision=decision, tasks_done=tasks_done, identity=identity, chapters=chapters, mods=mods,
         framing=mods["framing"], intake=mods["intake"],
         uncertain=uncertain, tasks_html=tasks_html, since=since,
         sources=render_md(strip_comments(sources), labels),
