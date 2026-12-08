@@ -4,8 +4,10 @@
 Claude Code runs this script before every file tool and every shell command.
 It asks the user for confirmation before:
 
-1. any access outside the project folder, even a read, by a file tool
-   (Read, Edit, Write, Grep, Glob...) or by a shell command;
+1. any write outside the project folder, by a file tool (Write, Edit...)
+   or by a shell command that writes (redirection, tee, sed -i, touch,
+   mkdir, a script opening a file for writing...). Reading outside the
+   project is allowed without asking (user decision 2026-12-08);
 2. any shell command that deletes files or discards work
    (rm, git clean, git reset --hard, mv or cp over an existing file,
    a script calling os.remove...);
@@ -17,7 +19,11 @@ It asks the user for confirmation before:
    project is active (rule R10: project data never goes to shared files);
 5. a new file in projects/<project>/inputs/. Changing or replacing a file
    there is refused: the user's documents stay as they were dropped;
-6. a `git commit` with a project name in its added lines. A commit with a
+6. a shell command that sends data to another machine: curl or wget
+   with data or an upload, scp, sftp, ssh, rsync to a host, nc, gh,
+   a package upload, mail. Plain web reading (curl GET) and `git push`
+   are allowed without asking (user decisions 2026-12-08);
+7. a `git commit` with a project name in its added lines. A commit with a
    file of projects/, user/, *.local.md or PLAN.md is refused (R10).
 
 The study subagents (researcher, challenger, creative) may write only their
@@ -95,6 +101,30 @@ DELETE_PATTERNS = [
      "a script deletes files"),
 ]
 
+
+# Shell commands that send data to another machine. A match asks the user.
+SEND_PATTERNS = [
+    (r"\bcurl\b" + SEGMENT + r"\s(-d|--data[\w-]*|-F|--form[\w-]*|-T|--upload-file|--json)(\s|=|$)",
+     "curl sends data to a site"),
+    (r"\bcurl\b" + SEGMENT + r"\s(-X|--request)\s*['\"]?(POST|PUT|PATCH|DELETE)\b",
+     "curl sends a request that changes data on a site"),
+    (r"\bwget\b" + SEGMENT + r"--(post|body|method)", "wget sends data to a site"),
+    (r"(?<![\w.-])(scp|sftp|ssh|nc|ncat|netcat|telnet|ftp|sendmail|mail|mutt)(?![\w.-])",
+     "the command connects to or sends data to another machine"),
+    (r"(?<![\w.-])rsync(?![\w.-])" + SEGMENT + r"\S+:", "rsync sends files to another machine"),
+    (r"(?<![\w.-])gh(?![\w.-])\s", "gh acts on GitHub (issue, pull request, release...)"),
+    (r"\b(npm|pnpm|yarn)\s+publish\b|\btwine\s+upload\b|\bdocker\s+push\b",
+     "the command publishes a package or an image"),
+]
+# Signs that a shell command writes to a path. With a path outside the
+# project, a match asks the user; without one, reading outside is allowed.
+WRITE_SIGNS = re.compile(
+    r"(?<![0-9&])>{1,2}(?!&)\s*(?!/dev/null)"
+    r"|(?<![\w.-])(tee|touch|mkdir|chmod|chown|ln|install|dd|cp|mv|truncate|patch|unzip)(?![\w.-])"
+    r"|\b(sed|perl)\s+(-\w*\s+)*-i"
+    r"|\btar\b" + SEGMENT + r"\s-?\w*x"
+    r"|open\([^)]*['\"][wax]\+?b?['\"]|\.write_(text|bytes)\(|\bwriteFile(Sync)?\b"
+)
 
 BROWSER_BATCH = "mcp__claude-in-chrome__browser_batch"
 # Browser actions that send data to a site. Also denied in .claude/settings.json.
@@ -248,7 +278,7 @@ def check_file_tool(ctx, tool, tool_input, data):
         if tool in READ_TOOLS and ctx.session_results \
                 and inside(path, ctx.session_results):
             continue
-        if not ctx.allowed(path):
+        if tool in WRITE_TOOLS and not ctx.allowed(path):
             ask(f"{tool} outside the project folder: {path}")
         if tool in WRITE_TOOLS:
             check_write(ctx, data, tool, path)
@@ -320,7 +350,12 @@ def check_bash(ctx, command):
     for pattern, reason in DELETE_PATTERNS:
         if re.search(pattern, command):
             ask(reason)
+    for pattern, reason in SEND_PATTERNS:
+        if re.search(pattern, command):
+            ask(reason)
     check_overwrite(ctx, command)
+    if not WRITE_SIGNS.search(command):
+        return  # Reading outside the project is allowed (user decision 2026-12-08).
     for match in PATH_RE.finditer(command):
         word = match.group(1)
         start, end = match.span(1)
@@ -332,7 +367,7 @@ def check_bash(ctx, command):
             continue
         path = ctx.resolve(word)
         if not ctx.allowed(path):
-            ask(f"shell command touches a path outside the project folder: {path}")
+            ask(f"shell command may write outside the project folder: {path}")
 
 
 def main():
