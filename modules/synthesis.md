@@ -39,6 +39,7 @@ Separate for each pass:
 
 - Recommended decision at the top, with the "do not launch / pivot" option always present (rule 18).
 - If the problem validation is weak, say it first.
+- Gap between the starting assumption and the real expectations (from `personas`), in 2 or 3 lines, and what it changes for the decision.
 - An answer to each decision in `brief.md`.
 - **Cross-check between modules**: figures and claims that contradict each other, remaining conflicts (rule 15).
 - What remains uncertain.

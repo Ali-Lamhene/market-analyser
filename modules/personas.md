@@ -36,6 +36,7 @@ Always, in the first pass (wave 3). Re-run proposed after field work.
 ### 5. Mandatory sections
 
 - **Problem validation**: evidence that the problem exists (reviews, forums, Reddit); frequency, intensity, what people already do or pay to solve it; verdict: proven, likely or not proven.
+- **Starting assumption against real expectations**: a table with, for each claim of `brief.md` about the problem, the customer and why they would buy (word for word from the brief): what customers actually say or do (sourced quotes, with how many texts were read), the gap (confirmed, different, contradicted, not found in N texts), and the consequence for the offer and the message. "Not found" is never "disproved" (R3): say how many texts were read. Expectations found that the brief did not foresee are listed too (for example speed rather than lack of time).
 - **Segment checklist** (against forgotten personas): all possible segments, each kept or set aside with the reason.
 - **Personas found**: we find more and present them all. Up to 5, as a short sheet (situation, trigger, evidence of the problem, why priority or not).
 - **Priority personas**: 2 (2 per side for a marketplace), as a full sheet (situation, trigger, current solution, frustrations in sourced quotes, choice criteria, acceptable price if found, where they get information, influencers).
@@ -94,6 +95,7 @@ Medium; high for a marketplace or several countries. Can be split by side or by 
 `registers/personas/v<n>.md`:
 
 - problem validation;
+- starting assumption against real expectations;
 - segment checklist;
 - short sheets (5 at most);
 - full sheets of the priority personas;
@@ -122,6 +124,7 @@ Medium; high for a marketplace or several countries. Can be split by side or by 
 
 - `verifier`:
   - problem validation verdict present, with evidence;
+  - starting assumption table present, each brief claim with a gap status and the number of texts read;
   - every segment of the checklist has a status and a reason;
   - 5 sheets at most;
   - 2 priority personas at most (2 per side for a marketplace);

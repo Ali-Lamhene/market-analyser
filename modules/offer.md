@@ -30,7 +30,7 @@ Does the offer match the problem and the personas?
 
 - Stage and description of the product (`brief.md`).
 - Validated problem.
-- Priority personas.
+- Priority personas, and the "starting assumption against real expectations" table of `personas`.
 - Competitor sheets.
 - Public pages, store listing, or screenshots and description in `inputs/`.
 
@@ -40,7 +40,8 @@ Does the offer match the problem and the personas?
 - Product exists: against the problem, the priority personas and the competitors, a "keep", "remove", "add" list, each point linked to a piece of evidence.
 - In both cases:
   - displayed price and format compared with the competitors;
-  - gap between what the personas ask for and what the offer gives.
+  - gap between what the personas ask for and what the offer gives;
+  - how the offer and its message answer the real expectations found by `personas`, not only the starting assumption of the brief.
 
 ### 6. Conditional sections
 

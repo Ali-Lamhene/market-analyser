@@ -33,7 +33,7 @@ The recommendation must not be more positive than the weakest deadly evidence. I
 Order, from `modules/synthesis.md` rubric 5:
 
 1. Alerts at the top: "hypotheses not tested" if no field work; modules `to-review`, with the cause.
-2. Recommended decision, then the other options with the reason.
+2. Recommended decision, then the other options with the reason. Right after it, the gap between the starting assumption of `brief.md` and the real expectations found by `personas` (2 or 3 lines), and what it changes.
 3. An answer to each decision of `brief.md`, word for word as the user asked it. If the study cannot answer it yet, say what is missing.
 4. Cross-check: figures or claims that contradict each other between modules, and remaining conflicts with both values.
 5. What remains uncertain, ranked by impact on the decision, with what would settle it.
