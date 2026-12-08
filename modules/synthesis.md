@@ -42,6 +42,7 @@ Separate for each pass:
 - An answer to each decision in `brief.md`.
 - **Cross-check between modules**: figures and claims that contradict each other, remaining conflicts (rule 15).
 - What remains uncertain.
+- **Pivot workshop** (both passes, mandatory when the verdict of `business-model` or the problem validation is not clearly positive): 2 or 3 variants of the project, each changing one or two levers found in the registers (offer: for example repair plus teaching the customer; equipment: for example cargo bike instead of van; area; customer segment or B2B share; price; target income or date). For each variant: what changes, the figures recomputed with the same formulas and values as `business-model` (margin, break-even, hours per day, launch budget, income reached), each figure with its reliability level, what the variant loses, and which bet it adds for field work. No new web search, except one short targeted check announced to the user (R19) when a lever has no figure at all. Variants are proposals, never the recommendation by default; "do not launch" stays an option.
 - First pass: field-work recommendation (what to test first, with which means).
 - Second pass, in addition:
   - SWOT with at most 3 points per box, each linked to a piece of evidence and a decision;
@@ -76,6 +77,7 @@ Main-agent skill: `decision-synthesis` (SWOT linked to evidence, no flattery).
 - answers to the decisions;
 - cross-check;
 - uncertainties;
+- pivot workshop (variants and recomputed figures);
 - SWOT in the second pass.
 
 Plus the 11 common sections.
@@ -84,6 +86,7 @@ Plus the 11 common sections.
 
 - Chapter 2 of the report (summary and decision).
 - SWOT in 4 boxes.
+- Table comparing the current project and the pivot variants (same rows: margin, break-even, hours per day, launch budget, income reached; reliability per cell).
 - State of the study in the KPI banner.
 
 ### 12. User tasks
@@ -99,11 +102,13 @@ Plus the 11 common sections.
   - "do not launch" option present;
   - each SWOT point refers to a piece of evidence and a decision;
   - at most 3 points per box;
-  - each decision in `brief.md` has an answer.
+  - each decision in `brief.md` has an answer;
+  - pivot workshop present when required, each variant with recomputed figures and their levels.
 - Challenger:
   - conclusion more positive than the evidence;
   - bad news buried;
-  - contradiction between modules not raised.
+  - contradiction between modules not raised;
+  - pivot variant recomputed with values that differ from `business-model` without saying why, or made to look viable by optimistic hypotheses.
 
 ### 14. Ageing
 

@@ -37,8 +37,9 @@ Order, from `modules/synthesis.md` rubric 5:
 3. An answer to each decision of `brief.md`, word for word as the user asked it. If the study cannot answer it yet, say what is missing.
 4. Cross-check: figures or claims that contradict each other between modules, and remaining conflicts with both values.
 5. What remains uncertain, ranked by impact on the decision, with what would settle it.
-6. First pass: field-work recommendation (which bet first, which means, cost and time).
-7. Second pass, in addition:
+6. **Pivot workshop** (when the verdict of `business-model` or the problem validation is not clearly positive): list the levers the registers offer (offer, equipment, area, segment or B2B share, price, target income or date). Build 2 or 3 variants, each changing one or two levers, ideally from what competitors or customers already show (for example a competitor using a cargo bike, reviews asking to learn). Recompute each variant with the formulas and values of the `business-model` register, changing only the lever and writing why; keep every reliability level. Show them in one table next to the current project. Say what each variant loses and which bet it adds to field work. Do not make a variant look viable with optimistic values: same hypotheses as the base case, unless a source says otherwise.
+7. First pass: field-work recommendation (which bet first, which means, cost and time).
+8. Second pass, in addition:
    - SWOT: at most 3 points per box. Each point cites its evidence (module, figure, reliability) and the decision it affects. A point without evidence is removed, not softened.
    - "Since the previous version" (from v2 on): what changed and why.
 
