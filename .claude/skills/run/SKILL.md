@@ -41,6 +41,8 @@ The instructions always contain the R17 contract:
 - the budget: maximum pages and searches;
 - the file to write: `research/<module>/v<n>.md` (or `v<n>-<part>.md`).
 
+Readings in the user's browser are done during the wave, never left as tasks for later (decision 2026-12-08): readings that work from the page address (Meta Ad Library, Google Maps, Google Trends, Ads Transparency) by the researcher; readings that need typing or clicks (Keyword Planner) by you, while the researchers run. A reading in your own session stays short: it costs context in every later answer.
+
 Set the module `in-progress` in `state.md`, with the current step.
 
 ## 4. Review (R9)
