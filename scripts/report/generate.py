@@ -92,6 +92,12 @@ TEXT = {
             "to-validate": "à valider", "validated": "validé", "to-review": "à revoir",
             "draft": "brouillon",
         },
+        "fields": {"id": "Réf.", "label": "Libellé", "value": "Valeur", "unit": "Unité", "currency": "Monnaie",
+                   "year": "Année", "area": "Zone", "reliability": "Fiabilité", "source": "Source", "quote": "Citation",
+                   "page_date": "Date de la page", "access_date": "Date de lecture", "observed_location": "Lieu de lecture",
+                   "method": "Méthode", "note": "Note", "name": "Nom", "title": "Titre", "text": "Texte", "level": "Niveau",
+                   "items": "Éléments", "rows": "Lignes", "columns": "Colonnes", "type": "Type", "data": "Données",
+                   "kpi": "Chiffres clés", "alerts": "Alertes", "visuals": "Visuels", "circles": "Cercles"},
         "levels": {"sourced": "sourcé", "declared": "déclaré", "estimate": "estimation",
                    "hypothesis": "hypothèse", "unknown": "inconnu"},
         "state": {"complete": "complète", "usable": "utilisable (1er passage fini)",
@@ -157,8 +163,8 @@ READER_PARTS = [
 ]
 VISUAL_TYPES = ("bar", "line", "scatter", "bubble", "funnel", "gantt", "table", "circles", "swot", "matrix", "timeline")
 SECTION_SUMMARY = re.compile(r"^(\d+\.\s*)?(summary|résumé)\b", re.I)
-SECTION_AGAINST = re.compile(r"^(\d+\.\s*)?against the project\b", re.I)
-SECTION_UNCERTAIN = re.compile(r"^(\d+\.\s*)?(not found|limits)\b", re.I)
+SECTION_AGAINST = re.compile(r"^(\d+\.\s*)?(against the project|contre le projet)\b", re.I)
+SECTION_UNCERTAIN = re.compile(r"^(\d+\.\s*)?(not found|limits|non trouvé|limites)\b", re.I)
 
 
 # ---------------------------------------------------------------- reading
@@ -296,6 +302,11 @@ def cell(value, labels):
     return html.escape(text)
 
 
+def field_label(key, labels):
+    """User-language label of a YAML key (keys stay English in the files)."""
+    return labels.get("fields", {}).get(str(key), str(key))
+
+
 def generic_yaml(value, labels, depth=0):
     """Render a YAML value that has no dedicated visual."""
     if isinstance(value, list) and value and all(isinstance(v, dict) for v in value):
@@ -304,21 +315,21 @@ def generic_yaml(value, labels, depth=0):
             for k in v:
                 if k not in cols:
                     cols.append(k)
-        head = "".join(f"<th>{html.escape(str(c))}</th>" for c in cols)
+        head = "".join(f"<th>{html.escape(field_label(c, labels))}</th>" for c in cols)
         rows = "".join("<tr>" + "".join(f"<td>{cell(v.get(c), labels)}</td>" for c in cols) + "</tr>"
                        for v in value)
         return f'<div class="tw"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
     if isinstance(value, list):
         return "<ul>" + "".join(f"<li>{generic_yaml(v, labels, depth + 1)}</li>" for v in value) + "</ul>"
     if isinstance(value, dict):
-        return "<dl>" + "".join(f"<dt>{html.escape(str(k))}</dt><dd>{generic_yaml(v, labels, depth + 1)}</dd>"
+        return "<dl>" + "".join(f"<dt>{html.escape(field_label(k, labels))}</dt><dd>{generic_yaml(v, labels, depth + 1)}</dd>"
                                 for k, v in value.items()) + "</dl>"
     return cell(value, labels)
 
 
 def data_table(data, labels):
     cols = ["id", "label", "value", "unit", "currency", "year", "area", "reliability", "source"]
-    head = "".join(f"<th>{c}</th>" for c in cols)
+    head = "".join(f"<th>{html.escape(field_label(c, labels))}</th>" for c in cols)
     rows = []
     for d in data:
         if not isinstance(d, dict):
@@ -660,7 +671,7 @@ def build(project, mode, n=None):
     brief = read(os.path.join(pdir, "brief.md")) or ""
     identity = ""
     for heading, body in split_sections(strip_comments(brief))[2]:
-        if heading.lower().startswith("summary"):
+        if heading.lower().startswith(("summary", "résumé")):
             identity = render_md(body, labels)
 
     chapters = []

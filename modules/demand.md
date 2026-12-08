@@ -124,7 +124,7 @@ Medium; high if several countries or languages. Can be split by country or by la
   - every language from `framing` has words;
   - every line of the log has a reason and a result;
   - every Trends value has "relative index", country, period and date;
-  - the verdict and the key figures are for the project's area and need; national or generic figures are labelled *indication* (R14);
+  - the verdict and the key figures are for the project's area and need; national or generic figures are labelled *indication* (R14) and shown after the project's area (R14 display order);
   - every volume has a source and a date, or "not available";
   - the verdict points to its evidence.
 - Challenger:
