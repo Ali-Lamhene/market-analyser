@@ -28,7 +28,11 @@ Any other write by them is refused.
 Allowed outside the project without asking: /dev/null and the standard
 streams, Claude's own temporary folders (/tmp/claude...), Claude's memory
 folder for this project, and system programs (/usr/bin/...) when they are run,
-not read.
+not read. A file tool (Read, Grep, Glob) may also read, without asking, the
+files saved by tools in the current session (~/.claude/projects/<project
+folder>/<session id>/tool-results/, for example a fetched PDF), so that a
+subagent does not wait for an answer and lose its cache. Writing there, a
+shell command there, or another session's folder still asks.
 
 Limit: this is a safety net, not a wall. It reads the text of the command, so
 a path built at run time (a variable, a script written earlier, `cd` in an
@@ -150,6 +154,12 @@ class Context:
         slug = re.sub(r"[^A-Za-z0-9]", "-", self.root)
         self.memory = os.path.realpath(
             os.path.join(os.path.expanduser("~"), ".claude", "projects", slug, "memory"))
+        # Files saved by tools in this session only (a fetched PDF, a long
+        # result). Other sessions may hold another project's data (R10).
+        session = re.sub(r"[^A-Za-z0-9-]", "", data.get("session_id") or "")
+        self.session_results = os.path.realpath(os.path.join(
+            os.path.expanduser("~"), ".claude", "projects", slug, session,
+            "tool-results")) if session else None
 
     def resolve(self, word):
         word = re.sub(r"^\$\{?HOME\}?", "~", word)
@@ -167,6 +177,7 @@ class Context:
 
 
 WRITE_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
+READ_TOOLS = {"Read", "Grep", "Glob"}
 DRAFT_RE = re.compile(r"^research/([a-z-]+)/v([0-9]+)(-[a-z0-9-]+)?\.md$")
 
 
@@ -234,6 +245,9 @@ def check_file_tool(ctx, tool, tool_input, data):
             # Keep the fixed part of a glob pattern, before the first wildcard.
             value = re.split(r"[*?\[{]", value, maxsplit=1)[0] or "."
         path = ctx.resolve(value)
+        if tool in READ_TOOLS and ctx.session_results \
+                and inside(path, ctx.session_results):
+            continue
         if not ctx.allowed(path):
             ask(f"{tool} outside the project folder: {path}")
         if tool in WRITE_TOOLS:
