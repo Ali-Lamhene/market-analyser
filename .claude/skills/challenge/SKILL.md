@@ -24,7 +24,7 @@ Launch the `challenger` subagent with:
 
 Do not add your own opinion or the conclusions to its instructions.
 
-When it returns, send every point to the subagent that wrote the draft (continue it if it is still reachable, otherwise launch a new one with the draft and the points). It answers each point: *fixed* or *refused* with reason.
+When it returns, launch a **new** `researcher` with the draft path, the challenge file path, the module sheet, the remaining budget, and the instruction to answer each point (decision 2026-12-08: never resume the researcher that wrote the draft, even if it is still reachable; its 5-minute cache has expired and resuming it re-bills its whole context). It answers each point: *fixed* or *refused* with reason.
 
 Acceptance: zero blocking point left and `scripts/verifier` passed (when it exists). Blocking points must be fixed. Important points are fixed if quick, otherwise listed as limits. Minor points are noted.
 

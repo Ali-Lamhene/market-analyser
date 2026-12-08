@@ -20,7 +20,7 @@ You are the main agent. This procedure is also used by `/study` for every module
 ## 2. Announce and get consent (R19)
 
 - Version: `v<n+1>` (or `v1`). Open a study version if none is open, and note it in `state.md`.
-- Cost: number of subagents (1 researcher by default, up to 3 if the sheet allows a split, without overlap), effort from the sheet adjusted by `framing` (several countries, marketplace, regulated sector), challenge included.
+- Cost: number of subagents (1 researcher by default; split a big module into 2 researchers with separate parts and no overlap, up to 3 if the sheet allows; never lower the page budget to save tokens, decision 2026-12-08), effort from the sheet adjusted by `framing` (several countries, marketplace, regulated sector), challenge included.
 - High effort: give a 3-line research plan, so the user can correct it before tokens are spent.
 - Wait for consent.
 
@@ -84,6 +84,10 @@ One module at a time (R1):
 
 Update the current step in `state.md` after each stage, and regenerate the working view after each status change.
 
-## 8. Comments from the page
+## 8. End of a wave
+
+When every module of a wave is presented (or the user has the working view), end the session to start the next wave with a light context (decision 2026-12-08): update `state.md` (current step, next step for the reader) and the journal as `/stop` does, then ask the user, one step at a time, to type `stop`, then `exit`, then to restart `claude` in the folder and type `/study`.
+
+## 9. Comments from the page
 
 `comments.md` holds what the user wrote from the working view (written only by `scripts/report/serve.py`). Read the open ones at the start of each step. Treat each as a message from the user: a correction is *declared by the user* and goes into a new module version (targeted re-run); a question gets an answer in the chat. Then set its Status to `treated <date> (<module> v<n>)`. Never delete a line.
