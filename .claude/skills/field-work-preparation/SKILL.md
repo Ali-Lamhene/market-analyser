@@ -20,9 +20,11 @@ Read first: `modules/hypotheses.md`, `knowledge/test-and-threshold.md`, `knowled
 
 ## 2. Choose the tests and thresholds with the user
 
-Present the bets one at a time (R1), most deadly first. For each one:
+**First, the test means (once per project, before the bets).** Present the menu of field tests of `knowledge/test-and-threshold.md` (section 2): interviews, survey, test page, test page with a small ad, pre-sale, and the physical means of the sheet that fit the persona. For each: what it tells, what it does not tell, cost and time against the budget and time of `brief.md`, and what the user must do themselves (R6, R7). Mark your recommendation. The user chooses one or several means, or none. Write the choice in `decisions.md`. "None" is a valid choice: every bet then stays "not tested", and the synthesis and report say so first.
 
-1. Propose the cheapest test that can change the decision (`knowledge/test-and-threshold.md`, section 2). Give its cost and time against the budget and time of `brief.md`.
+Then present the bets one at a time (R1), most deadly first. For each one:
+
+1. Among the means the user chose, propose the options that can test this bet, cheapest first, with what each one measures, its cost and its time. Recommend the cheapest one that can change the decision. The user chooses the test for this bet.
 2. Propose a threshold derived from the project's own figures (break-even point, maximum acquisition cost, central scenario of `market` if done), then compared with dated public figures. Never a threshold from memory (R13).
 3. Explain the threshold in plain words: "if fewer than N … , we consider the bet refuted".
 4. The user may change the test or the threshold. Write the final threshold in the register **before** any test. It never moves after the results.

@@ -7,7 +7,7 @@ Used by: hypotheses.
 ## 1. Principles
 
 - One test per bet. Start with bet no. 1: "this problem exists and matters enough for people to pay".
-- Pick the cheapest test that can change the decision. A test that cannot change the decision is a waste.
+- The user chooses the test means (once per project) and the test of each bet. You propose the options, cheapest first, and recommend the cheapest one that can change the decision. A test that cannot change the decision is a waste.
 - **Set the threshold before the test**, as a number, and write it in the register. Never move it after seeing the results.
 - Each test has: what it measures, the threshold, the minimum sample, the cost, the time.
 - The agent never publishes, pays or contacts people (rule R6). The user runs every test; the agent prepares it and reads the results dropped in `inputs/`.
