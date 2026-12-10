@@ -51,6 +51,7 @@ const LABELS = {
 
 let L = LABELS.English;
 let revision = -1;
+let project = null;
 
 function el(tag, text, cls) {
   const e = document.createElement(tag);
@@ -162,7 +163,7 @@ function render(d) {
 async function saveParam(v, raw) {
   const num = Number(raw);
   if (raw === "" || !Number.isFinite(num)) return;
-  const body = { key: v.key, num, unit: v.unit, currency: v.currency, year: v.year, area: v.area };
+  const body = { project, key: v.key, num, unit: v.unit, currency: v.currency, year: v.year, area: v.area };
   const r = await fetch("/api/param", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
   });
@@ -179,6 +180,7 @@ async function load() {
   const r = await fetch("/api/data");
   const d = await r.json();
   if (!d.ok) { setStatus(d.error); return; }
+  project = d.project.name;
   revision = d.project.revision;
   render(d);
   setStatus(L.updated + new Date().toLocaleTimeString());
@@ -188,7 +190,8 @@ async function poll() {
   try {
     const r = await fetch("/api/revision");
     const d = await r.json();
-    if (d.ok && d.revision !== revision) await load();
+    if (!d.ok) { setStatus(d.error); return; }
+    if (d.project !== project || d.revision !== revision) await load();
   } catch (e) {
     setStatus(L.offline);
   }
