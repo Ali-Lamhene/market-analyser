@@ -173,3 +173,14 @@ Ensuite, l'outil se souvient de l'endroit où vous en êtes et vous propose la s
 | `/switch` | Passer à un autre de vos projets |
 
 Le reste du temps, vous répondez aux questions de l'outil, ou vous écrivez avec vos propres mots, par exemple « montre-moi ma feuille de route ».
+
+## Vos données
+
+Tout reste sur votre ordinateur, dans le dossier `projects/` de l'outil. Ce dossier n'est jamais envoyé sur GitHub.
+
+- **Un dossier par projet** : `projects/<nom-du-projet>/`. Il contient la base du projet (`project.db`) : chiffres, sources, listes et suivi. Il contient aussi le texte détaillé de chaque module.
+- **Rien n'est effacé** : quand un chiffre change, l'ancienne valeur est gardée, avec la date, l'auteur et la raison. Si deux valeurs se contredisent, la feuille de route vous le signale et vous demande de choisir.
+- **La feuille de route se met à jour seule** pendant que l'outil travaille. Vous pouvez y modifier vos paramètres (prix, heures, budget) : les calculs sont refaits tout de suite.
+- **Copies de sécurité** : avant une mise à jour de l'outil qui change la structure de la base, une copie de la base est faite dans le dossier du projet. Les 3 dernières copies sont gardées.
+- **Archiver ou supprimer un projet** : fermez d'abord l'outil, puis déplacez ou supprimez le dossier du projet.
+- **À éviter** : un dossier synchronisé (Dropbox, OneDrive, iCloud Drive) pour l'outil. La synchronisation peut abîmer une base ouverte.
