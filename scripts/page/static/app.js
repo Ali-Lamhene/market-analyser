@@ -74,7 +74,7 @@ function context(v) {
   return [v.area, v.year].filter(Boolean).join(", ");
 }
 
-function valuesTable(rows, sources, editable) {
+function valuesTable(rows, sources, keys, editable) {
   if (!rows.length) return [];
   const table = el("table");
   const head = el("tr");
@@ -82,12 +82,15 @@ function valuesTable(rows, sources, editable) {
   table.append(head);
   for (const v of rows) {
     const tr = el("tr", null, v.status === "conflict" ? "conflict" : "");
-    tr.append(el("td", v.key + (v.item_id ? " #" + v.item_id : "")));
+    const k = keys[v.key];
+    const what = el("td", (k ? k.label : v.key) + (v.item_id ? " #" + v.item_id : ""));
+    if (k && k.help) what.append(el("div", k.help, "level"));
+    tr.append(what);
     const cell = el("td");
     if (editable && v.num !== null && v.status === "active") {
       const input = el("input");
       input.type = "number"; input.value = v.num; input.step = "any";
-      input.setAttribute("aria-label", v.key);
+      input.setAttribute("aria-label", k ? k.label : v.key);
       const btn = el("button", L.save);
       btn.addEventListener("click", () => saveParam(v, input.value));
       cell.append(input, " ", v.unit || "", " ", btn);
@@ -151,8 +154,8 @@ function render(d) {
 
   const sources = Object.fromEntries(d.sources.map(s => [s.id, s]));
   const shown = d.values.filter(v => v.status === "active" || v.status === "conflict");
-  fill("params", valuesTable(shown.filter(v => v.kind === "param"), sources, true));
-  fill("facts", valuesTable(shown.filter(v => v.kind === "fact"), sources, false));
+  fill("params", valuesTable(shown.filter(v => v.kind === "param"), sources, d.keys, true));
+  fill("facts", valuesTable(shown.filter(v => v.kind === "fact"), sources, d.keys, false));
   fill("journal", d.journal.map(j => el("li", j.created.slice(0, 16) + " — " + j.text)));
 }
 

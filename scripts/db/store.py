@@ -13,7 +13,7 @@ Usage (one JSON object on standard input for the commands that need data):
   EOF
   python3 scripts/db/store.py show [--project P]
 
-Commands: init, show, add-source, add-value, settle, add-item, update-item,
+Commands: init, show, add-key, add-source, add-value, settle, add-item, update-item,
 remove-item, set-module, set-step, add-conclusion, add-task, set-task,
 add-decision, take-decision, add-journal.
 Each prints one JSON object: {"ok": true, ...} or {"ok": false, "error": ...}.
@@ -228,6 +228,21 @@ def check_props(module, kind, props):
 
 # ---------------------------------------------------------------- writes
 
+def add_key(con, d):
+    """Create a key, or change its label or help (presentation, not data)."""
+    need(d, "key", "label")
+    if not KEY_RE.fullmatch(d["key"]):
+        raise StoreError("bad key (lowercase letters, digits, _ . -)")
+    t = now()
+    with Tx(con):
+        con.execute(
+            "INSERT INTO keys (key, label, module, help, created, updated) VALUES (?, ?, ?, ?, ?, ?)"
+            " ON CONFLICT (key) DO UPDATE SET label = excluded.label, module = COALESCE(excluded.module, module),"
+            " help = CASE WHEN ? IS NULL THEN help ELSE excluded.help END, updated = excluded.updated",
+            (d["key"], d["label"], d.get("module"), d.get("help") or "", t, t, d.get("help")))
+    return {"key": d["key"]}
+
+
 def add_source(con, d):
     need(d, "url", "quote", "accessed", "access_location", "author")
     if not re.match(r"https?://", d["url"]):
@@ -245,6 +260,8 @@ def check_value(con, d):
     need(d, "key", "kind", "level", "author", "reason")
     if not KEY_RE.fullmatch(d["key"]):
         raise StoreError("bad key (lowercase letters, digits, _ . -)")
+    if not con.execute("SELECT 1 FROM keys WHERE key = ?", (d["key"],)).fetchone():
+        raise StoreError(f"unknown key {d['key']}: give its label first with add-key")
     if d["kind"] not in ("param", "fact"):
         raise StoreError("kind must be param or fact")
     if d["kind"] == "param" and d["author"] != USER:
@@ -506,6 +523,7 @@ def snapshot(con):
         "schema": con.execute("PRAGMA user_version").fetchone()[0],
         "project": dict(con.execute("SELECT * FROM project WHERE id = 1").fetchone()),
         "modules": rows(con, "SELECT * FROM modules ORDER BY step, position"),
+        "keys": {r["key"]: dict(r) for r in con.execute("SELECT * FROM keys")},
         "values": rows(con, "SELECT * FROM vals ORDER BY key, item_id, id"),
         "sources": rows(con, "SELECT * FROM sources ORDER BY id"),
         "items": items,
@@ -517,7 +535,7 @@ def snapshot(con):
 
 
 COMMANDS = {
-    "add-source": add_source, "add-value": add_value, "settle": settle,
+    "add-key": add_key, "add-source": add_source, "add-value": add_value, "settle": settle,
     "add-item": add_item, "update-item": update_item, "remove-item": remove_item,
     "set-module": set_module, "set-step": set_step, "add-conclusion": add_conclusion,
     "add-task": add_task, "set-task": set_task, "add-decision": add_decision,
