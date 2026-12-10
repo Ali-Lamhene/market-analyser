@@ -56,6 +56,7 @@ Allowed:
 - Keyword Planner pages: "Discover new keywords", "Get search volume and forecasts".
 - Typing generic keywords and running the search (counts as reading, R6). Queries stay generic (R21): no brief, no private name or figure.
 - Changing location, language, date range, filters, sorting, columns.
+- The "Save" button (French interface: « Enregistrer ») of the location or language dialog. Google offers no other way to apply the setting; it only stores a reading setting of the free plan (user decision, R6).
 - Reading the results and the "Forecast" tab.
 
 Observed side effect:
@@ -65,7 +66,7 @@ Observed side effect:
 Forbidden:
 
 - Campaigns, Billing, Payments, Account settings, Access and security.
-- Any button that creates, adds, saves, applies or accepts: "Add to plan", "Create campaign", "Save", "Apply recommendation", "Accept", terms, invites.
+- Any other button that creates, adds, saves, applies or accepts: "Add to plan", "Create campaign", "Save" outside the location or language dialog, "Apply recommendation", "Accept", terms, invites.
 - Any draft of a campaign or ad group.
 - Downloading is not done by the agent. If an export is needed, the user downloads it and drops it in `inputs/`.
 - If a button could act, stop and ask the user in the chat first.
