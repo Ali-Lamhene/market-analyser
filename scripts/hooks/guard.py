@@ -26,6 +26,15 @@ It asks the user for confirmation before:
 7. a `git commit` with a project name in its added lines. A commit with a
    file of projects/, user/, *.local.md or PLAN.md is refused (R10).
 
+Permission profile (user/settings.json, chosen in /setup; default balanced):
+- balanced: the rules above;
+- cautious: also asks before any file write, any shell command that writes,
+  and any click or typing in the browser;
+- autonomous: asks only before deleting (point 2); no question for a write
+  outside the project folder (point 1) or for sending data (point 6).
+  Questions that protect privacy (points 4, 5, 7) and browser code still ask.
+Refusals (deny) are the same in every profile.
+
 The study subagents (researcher, challenger, creative) may write only their
 own draft: projects/<active>/research/<module>/v<n>[-<part>].md, for the
 latest version n of that module (rule R16), or Claude's temporary folders.
@@ -54,7 +63,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
-    from common import STUDY_AGENTS, active_project
+    from common import STUDY_AGENTS, active_project, permission_profile
     import commit_check
     IMPORT_ERROR = None
 except Exception as error:  # A missing helper must not open the door.
@@ -147,7 +156,14 @@ def decide(decision, reason):
     sys.exit(0)
 
 
-def ask(reason):
+PROFILE = "balanced"
+# Questions that the autonomous profile does not ask.
+AUTONOMOUS_SKIPS = {"outside_write", "send"}
+
+
+def ask(reason, kind="other"):
+    if PROFILE == "autonomous" and kind in AUTONOMOUS_SKIPS:
+        return
     decide("ask", reason)
 
 
@@ -279,7 +295,7 @@ def check_file_tool(ctx, tool, tool_input, data):
                 and inside(path, ctx.session_results):
             continue
         if tool in WRITE_TOOLS and not ctx.allowed(path):
-            ask(f"{tool} outside the project folder: {path}")
+            ask(f"{tool} outside the project folder: {path}", "outside_write")
         if tool in WRITE_TOOLS:
             check_write(ctx, data, tool, path)
 
@@ -352,7 +368,7 @@ def check_bash(ctx, command):
             ask(reason)
     for pattern, reason in SEND_PATTERNS:
         if re.search(pattern, command):
-            ask(reason)
+            ask(reason, "send")
     check_overwrite(ctx, command)
     if not WRITE_SIGNS.search(command):
         return  # Reading outside the project is allowed (user decision 2026-12-08).
@@ -367,7 +383,17 @@ def check_bash(ctx, command):
             continue
         path = ctx.resolve(word)
         if not ctx.allowed(path):
-            ask(f"shell command may write outside the project folder: {path}")
+            ask(f"shell command may write outside the project folder: {path}", "outside_write")
+
+
+def check_cautious(tool, tool_input):
+    """Cautious profile: ask before anything that is not reading."""
+    if tool in WRITE_TOOLS:
+        ask(f"cautious profile: {tool} writes a file")
+    if tool == "Bash" and WRITE_SIGNS.search(tool_input.get("command", "")):
+        ask("cautious profile: the shell command writes")
+    if tool in (BROWSER_COMPUTER, BROWSER_BATCH):
+        ask("cautious profile: action in the browser")
 
 
 def main():
@@ -376,6 +402,8 @@ def main():
         if IMPORT_ERROR:
             ask(f"the guard could not load its helpers ({IMPORT_ERROR!r}), so it asks")
         ctx = Context(data)
+        global PROFILE
+        PROFILE = permission_profile(ctx.root)
         tool = data.get("tool_name", "")
         tool_input = data.get("tool_input") or {}
         if tool == "Bash":
@@ -386,6 +414,8 @@ def main():
             deny_subagent_clicks(data)
         else:
             check_file_tool(ctx, tool, tool_input, data)
+        if PROFILE == "cautious":
+            check_cautious(tool, tool_input)
     except SystemExit:
         raise
     except Exception as error:  # Never let a bug in the guard open the door.

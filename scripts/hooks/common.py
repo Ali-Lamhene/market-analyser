@@ -34,3 +34,24 @@ def read_input():
 
 def inside(path, base):
     return path == base or path.startswith(base.rstrip("/") + "/")
+
+
+# Permission profiles chosen in /setup (user/settings.json). The guard
+# adapts its questions to the profile; non-delegable refusals never change.
+PROFILES = {"cautious", "balanced", "autonomous"}
+DEFAULT_PROFILE = "balanced"
+
+
+def user_settings(root):
+    """The user's settings (user/settings.json), or {} when missing or unreadable."""
+    try:
+        with open(os.path.join(root, "user", "settings.json"), encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def permission_profile(root):
+    profile = user_settings(root).get("permission_profile")
+    return profile if profile in PROFILES else DEFAULT_PROFILE

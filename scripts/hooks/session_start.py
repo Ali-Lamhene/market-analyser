@@ -10,7 +10,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import active_project, project_root, read_input  # noqa: E402
+from common import active_project, project_root, read_input, user_settings  # noqa: E402
 
 MAX_CHARS = 6000
 
@@ -21,12 +21,13 @@ def main():
     except Exception:
         data = {}
     root = project_root(data)
-    if not os.path.exists(os.path.join(root, "user", "profile.md")):
-        print("market-analyser: first launch (no user/profile.md). /study starts with the welcome.")
+    if user_settings(root).get("setup_complete") is not True:
+        print("market-analyser: first use, setup not finished. Only /setup may run "
+              "(see the setup skill); at the user's first message, propose it.")
         return
     project = active_project(root)
     if not project:
-        print("market-analyser: no active project. /study lists the projects or proposes /new-project.")
+        print("market-analyser: no active project. /start proposes /new-project, or /switch if projects exist.")
         return
     path = os.path.join(root, "projects", project, "state.md")
     try:

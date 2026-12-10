@@ -56,7 +56,7 @@ flowchart TD
 
 | Étape | Ce qu'on y fait | Contenu |
 |---|---|---|
-| 0. Réglages | Vos préférences, communes à tous vos projets et modifiables à tout moment | Questions : langue de travail, niveau en marketing, façon de recevoir les informations, comptes à utiliser |
+| 0. Réglages | Vos préférences, communes à tous vos projets (`/setup`) | Questions : langue de travail, niveau en marketing, façon de recevoir les informations, explication des mots techniques |
 | 1. Cadrage du projet | Décrire votre projet | Questions : idée, zone, clients visés, prix envisagé, temps disponible, budget |
 | 2. Étude de marché | Comprendre le marché, sans rien supposer sur votre projet | Modules, dans l'ordre : 1. concurrents, 2. demande, 3. clients types, 4. taille du marché, 5. risques bloquants |
 | 3. Business model | Voir comment votre projet gagnerait de l'argent sur ce marché | Modules, dans l'ordre : 1. offre et prix, 2. charges, 3. revenu estimé en trois scénarios |
@@ -138,11 +138,13 @@ Vous n'avez pas à vérifier tout cela vous-même : la commande `/setup` s'en ch
 
 `/setup` est obligatoire à la première utilisation. Si vous écrivez autre chose, l'outil vous y ramène. Il :
 
-1. présente les prérequis, vérifie ce qui est déjà installé et propose d'installer ce qui manque. Ce qui demande votre mot de passe ou un clic de votre part vous est expliqué pas à pas ;
-2. vous fait choisir ce que les agents peuvent faire sans vous demander (voir « Permissions ») ;
-3. pose les questions des réglages : langue, niveau en marketing, façon de recevoir les informations, comptes à utiliser.
+1. pose les questions des réglages : langue de travail, niveau en marketing, façon de recevoir les informations, explication des mots techniques ;
+2. présente les prérequis, vérifie ce qui est déjà installé et propose d'installer ce qui manque. Ce qui demande votre mot de passe ou un clic de votre part vous est expliqué pas à pas ;
+3. vous fait choisir ce que les agents peuvent faire sans vous demander (voir « Permissions »).
 
-Vous pouvez relancer `/setup` à tout moment pour modifier ces choix.
+Les comptes (Google, Meta…) ne sont pas demandés ici : un module vous demande un compte seulement quand votre projet en a besoin, et explique pourquoi.
+
+Vous pouvez relancer `/setup` à tout moment pour changer de profil de permissions ou vérifier à nouveau les prérequis. La langue et les autres préférences ne se modifient pas encore une fois choisies.
 
 ### Permissions
 
@@ -164,7 +166,7 @@ Ensuite, l'outil se souvient de l'endroit où vous en êtes et vous propose la s
 
 | Commande | Rôle |
 |---|---|
-| `/setup` | Installer et régler l'outil (première utilisation), ou modifier vos réglages |
+| `/setup` | Installer et régler l'outil (première utilisation), puis changer de profil de permissions |
 | `/start` | Démarrer, ou reprendre votre projet là où vous l'avez laissé |
 | `/stop` | Arrêter la séance et fermer la feuille de route ; tout est enregistré pour la prochaine fois |
 | `/new-project` | Commencer un nouveau projet |
