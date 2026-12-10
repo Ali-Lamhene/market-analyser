@@ -13,6 +13,12 @@ Vous avez une idée de projet : réparer des vélos à domicile, ouvrir une bout
 
 market-analyser vous accompagne de l'idée jusqu'à une feuille de route, que vous soyez débutant ou déjà du métier. Des agents d'intelligence artificielle font les recherches, vous prenez les décisions.
 
+## Ce que l'outil ne fait pas
+
+- Il ne garantit pas le succès de votre projet. Il réduit les zones d'ombre avant que vous vous lanciez.
+- Il ne remplace pas le terrain. Parler à de vrais clients reste la meilleure preuve, et l'outil vous aide à le préparer.
+- Il ne donne pas de conseil juridique ou fiscal. Il vous signale les points à faire vérifier par un professionnel.
+
 ## Fonctionnalités
 
 - **Étude de marché** : concurrents, demande, clients types, taille du marché et risques, pour votre zone.
@@ -23,8 +29,87 @@ market-analyser vous accompagne de l'idée jusqu'à une feuille de route, que vo
 - **Relecture contradictoire** : un second agent relit chaque résultat et signale ses points faibles.
 - **Rapport complet** : sur demande, en fin d'étude.
 
-## Ce que l'outil ne fait pas
+## Comment ça marche
 
-- Il ne garantit pas le succès de votre projet. Il réduit les zones d'ombre avant que vous vous lanciez.
-- Il ne remplace pas le terrain. Parler à de vrais clients reste la meilleure preuve, et l'outil vous aide à le préparer.
-- Il ne donne pas de conseil juridique ou fiscal. Il vous signale les points à faire vérifier par un professionnel.
+### Le parcours
+
+L'étude se déroule en six étapes. Les étapes 2, 3 et 5 sont découpées en **modules** : un module est une recherche qui répond à une question précise. Les étapes 0 et 1 sont des questions, l'étape 4 des tests.
+
+```mermaid
+flowchart TD
+    E0["0. Réglages<br/>une seule fois, pour tous vos projets"]
+    E1["1. Cadrage du projet"]
+    E2["2. Étude de marché"]
+    E3["3. Business model"]
+    D{"Votre décision"}
+    E4["4. Test sur le terrain<br/>(facultatif)"]
+    E5["5. Lancement"]
+    STOP(["Arrêter"])
+
+    E0 --> E1 --> E2 --> E3 --> D
+    D -- "Tester" --> E4
+    E4 --> D
+    D -- "Lancer" --> E5
+    D -- "Modifier le projet" --> E1
+    D -- "Arrêter" --> STOP
+```
+
+| Étape | Ce qu'on y fait | Contenu |
+|---|---|---|
+| 0. Réglages | Vos préférences, communes à tous vos projets et modifiables à tout moment | Questions : langue de travail, niveau en marketing, façon de recevoir les informations, comptes à utiliser |
+| 1. Cadrage du projet | Décrire votre projet | Questions : idée, zone, clients visés, prix envisagé, temps disponible, budget |
+| 2. Étude de marché | Comprendre le marché, sans rien supposer sur votre projet | Modules, dans l'ordre : 1. concurrents, 2. demande, 3. clients types, 4. taille du marché, 5. risques bloquants |
+| 3. Business model | Voir comment votre projet gagnerait de l'argent sur ce marché | Modules, dans l'ordre : 1. offre et prix, 2. charges, 3. revenu estimé en trois scénarios |
+| 4. Test sur le terrain | Vérifier les hypothèses les plus risquées auprès de vrais clients | Tests au choix : entretiens, page de test, prévente |
+| 5. Lancement | Préparer le démarrage | Modules, dans l'ordre : 1. positionnement, 2. nom, 3. canaux de communication, 4. plan d'action, 5. visibilité en ligne, 6. messages publicitaires |
+
+Le parcours est linéaire : un module ne démarre que lorsque le précédent est validé. Si vous modifiez plus tard un module déjà validé, les modules qui le suivent passent « à revoir » et l'outil vous propose de les relancer.
+
+Après l'étape 3, vous choisissez la suite : tester sur le terrain, lancer, modifier le projet (par exemple un autre prix ou une autre zone) ou arrêter.
+
+### Le cycle d'un module
+
+Chaque module suit le même cycle.
+
+```mermaid
+flowchart TD
+    A["Lancement du module"]
+    R["Le chercheur fait les recherches<br/>sources et citations"]
+    C["Le contradicteur relit<br/>et liste les points faibles"]
+    K{"Points à corriger ?"}
+    F["Le chercheur corrige"]
+    V["L'agent principal vérifie les chiffres<br/>et enregistre le résultat"]
+    M["La feuille de route se met à jour"]
+    P["Présentation du résultat"]
+    U{"Votre choix"}
+    OK(["Module validé"])
+
+    A --> R --> C --> K
+    K -- "Oui, 2 allers-retours au plus" --> F --> C
+    K -- "Non" --> V
+    V --> M --> P --> U
+    U -- "Valider" --> OK
+    U -- "Corriger un résultat" --> V
+    U -- "Relancer la recherche" --> R
+```
+
+Trois agents interviennent :
+
+- **L'agent principal** est le seul à vous parler. Il vous guide, lance les modules, vérifie les résultats et vous les présente.
+- **Le chercheur** fait les recherches sur le web et cite ses sources.
+- **Le contradicteur** relit le travail du chercheur sans connaître ses conclusions, et cherche ses points faibles.
+
+Si le chercheur et le contradicteur restent en désaccord après deux allers-retours, l'agent principal vous présente les deux positions et vous tranchez.
+
+Quand un résultat vous est présenté, vous avez trois choix :
+
+- **Valider** : le module est terminé et le suivant peut démarrer.
+- **Corriger un résultat** : vous connaissez une information que la recherche a mal trouvée. Votre correction est enregistrée tout de suite, marquée « déclaré par vous », sans nouvelle recherche.
+- **Relancer la recherche** : il faut aller chercher des informations nouvelles, par exemple un concurrent oublié. Le cycle repart du chercheur.
+
+### Paramètres du projet et résultats de recherche
+
+L'outil distingue deux sortes d'informations :
+
+- **Les paramètres du projet** sont vos choix : prix, zone, clients visés, temps disponible, budget. Vous les fixez au cadrage et vous pouvez les changer à tout moment. Changer un paramètre ne relance aucune recherche : les calculs qui l'utilisent sont refaits. Seuls la zone et les clients visés changent ce qu'il faut chercher : les modules concernés passent alors « à revoir ».
+- **Les résultats de recherche** sont ce que les agents trouvent : concurrents, volumes de recherche, prix pratiqués. Ils viennent de sources, et vous pouvez les corriger comme décrit plus haut.
