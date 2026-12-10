@@ -69,12 +69,12 @@ Only you write these files:
 
 Then set the status `to-validate`. Any downstream module already done becomes `to-review`, with the cause. Never re-run it automatically.
 
-Check that the YAML block of the register parses (the working view shows "Bloc de données illisible" otherwise), then regenerate the working view: `python3 scripts/report/generate.py work`. It costs no tokens. Every `WARNING` it prints (missing section 0, visual without a type, unknown top-level key) must be fixed before presenting. Update « Next step for the reader » in `state.md` with the current step.
+Record the validated results in the project base through `python3 scripts/db/store.py <command>` (the only writer; it refuses incomplete data, so fix every refusal before presenting). The roadmap page reads the base and redraws by itself: nothing to regenerate. Update the current step with `set-step`.
 
 ## 7. Present
 
 One module at a time (R1):
-0. Give the working view: `projects/<project>/report/work.html`. Say the user can read it or not, as they like. To comment from the page, they run `python3 scripts/report/serve.py` and open http://127.0.0.1:8765/ (the first time, give this one step at a time, R23).
+0. Give the roadmap page: the user runs `python3 scripts/page/serve.py` and opens http://127.0.0.1:8765/ (the first time, give this one step at a time, R23). Say the user can read it or not, as they like.
 1. The summary first (5 sentences maximum, bad news first).
 2. Then say how many detail points there are, and give them one at a time: results, what goes against the project, every challenger point counted and not softened (R18), open questions, user tasks.
 3. Explain every technical word not in `user/glossary.md`, then add it there (R8).
@@ -82,12 +82,9 @@ One module at a time (R1):
    - Validated: status `validated` with version and date in `state.md`; user decisions in `decisions.md` with the date.
    - Contested: note the user's correction as *declared by the user*, propose a targeted re-run or a `/challenge`.
 
-Update the current step in `state.md` after each stage, and regenerate the working view after each status change.
+Update the current step after each stage.
 
 ## 8. End of a wave
 
 When every module of a wave is presented (or the user has the working view), end the session to start the next wave with a light context (decision 2026-12-08): update `state.md` (current step, next step for the reader) and the journal as `/stop` does, then ask the user, one step at a time, to type `stop`, then `exit`, then to restart `claude` in the folder and type `/study`.
 
-## 9. Comments from the page
-
-`comments.md` holds what the user wrote from the working view (written only by `scripts/report/serve.py`). Read the open ones at the start of each step. Treat each as a message from the user: a correction is *declared by the user* and goes into a new module version (targeted re-run); a question gets an answer in the chat. Then set its Status to `treated <date> (<module> v<n>)`. Never delete a line.

@@ -258,6 +258,13 @@ def check_value(con, d):
         raise StoreError("give num or text (only an unknown value may have neither)")
     if num is not None and not d.get("unit"):
         raise StoreError("a figure needs its unit (rule R14)")
+    unit = d.get("unit") or ""
+    if re.search(r"[€$£¥]|\b[A-Z]{3}\b", unit):
+        code = re.search(r"\b[A-Z]{3}\b", unit)
+        if not d.get("currency") or not re.fullmatch(r"[A-Z]{3}", d["currency"]):
+            raise StoreError("an amount of money needs its currency as an ISO code, e.g. EUR (rule R14)")
+        if code and code.group(0) != d["currency"]:
+            raise StoreError(f"unit {unit!r} and currency {d['currency']!r} disagree")
     if d["kind"] == "fact" and num is not None:
         need(d, "year", "area")
     if d["level"] == "sourced":

@@ -41,8 +41,8 @@ FROZEN = {"language", "marketing_level", "one_point_at_a_time", "explain_terms"}
 # Set later, by a module that needs the account for this project.
 ACCOUNTS = {"accounts.google", "accounts.meta"}
 
-# Python libraries needed for the roadmap page and the report.
-LIBRARIES = {"yaml": "PyYAML", "jinja2": "jinja2", "markdown_it": "markdown-it-py"}
+# Python libraries needed by the tool (PyYAML: module sheets read by scripts/db/store.py).
+LIBRARIES = {"yaml": "PyYAML"}
 MIN_PYTHON = (3, 8)
 
 
