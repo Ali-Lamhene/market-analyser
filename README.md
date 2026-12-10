@@ -113,3 +113,61 @@ L'outil distingue deux sortes d'informations :
 
 - **Les paramètres du projet** sont vos choix : prix, zone, clients visés, temps disponible, budget. Vous les fixez au cadrage et vous pouvez les changer à tout moment. Changer un paramètre ne relance aucune recherche : les calculs qui l'utilisent sont refaits. Seuls la zone et les clients visés changent ce qu'il faut chercher : les modules concernés passent alors « à revoir ».
 - **Les résultats de recherche** sont ce que les agents trouvent : concurrents, volumes de recherche, prix pratiqués. Ils viennent de sources, et vous pouvez les corriger comme décrit plus haut.
+
+## Installation
+
+### Ce qu'il vous faut
+
+- **[Claude Code](https://code.claude.com/docs)**, avec un abonnement Claude, dans le terminal ou dans l'app de bureau.
+- **Python 3**, pour la feuille de route et le rapport. Ils sont produits sur votre ordinateur, sans frais.
+- **Recommandé : Google Chrome et l'extension Claude in Chrome.** Elle permet de lire les pages que la recherche automatique ne voit pas, et, avec votre accord, des outils comme le planificateur de mots-clés de Google. Sans elle, l'étude reste possible : chaque module indique ce qu'il n'a pas pu consulter.
+
+Vous n'avez pas à vérifier tout cela vous-même : la commande `/setup` s'en charge (voir plus bas).
+
+### Installer
+
+1. Installez Claude Code.
+2. Récupérez le dossier de l'outil :
+
+   ```bash
+   git clone https://github.com/Ali-Lamhene/market-analyser.git
+   ```
+
+3. Ouvrez Claude Code dans le dossier `market-analyser` : dans le terminal, `cd market-analyser` puis `claude` ; dans l'app de bureau, choisissez ce dossier.
+4. Tapez `/setup`.
+
+`/setup` est obligatoire à la première utilisation. Si vous écrivez autre chose, l'outil vous y ramène. Il :
+
+1. présente les prérequis, vérifie ce qui est déjà installé et propose d'installer ce qui manque. Ce qui demande votre mot de passe ou un clic de votre part vous est expliqué pas à pas ;
+2. vous fait choisir ce que les agents peuvent faire sans vous demander (voir « Permissions ») ;
+3. pose les questions des réglages : langue, niveau en marketing, façon de recevoir les informations, comptes à utiliser.
+
+Vous pouvez relancer `/setup` à tout moment pour modifier ces choix.
+
+### Permissions
+
+Pendant `/setup`, vous choisissez un profil. Vous pourrez en changer plus tard.
+
+| Profil | L'agent vous demande avant de… |
+|---|---|
+| Prudent | faire toute action autre que lire |
+| Équilibré (par défaut) | supprimer un fichier, écrire hors du dossier de l'outil ou envoyer des données |
+| Autonome | supprimer un fichier |
+
+Quel que soit le profil, certaines règles s'appliquent toujours : les agents ne publient, n'achètent et ne modifient jamais rien dans vos comptes, ne tapent jamais un mot de passe et n'envoient jamais les informations de votre projet à un outil extérieur.
+
+## Démarrer
+
+Une fois `/setup` terminé, tapez `/start`. L'outil commence le cadrage de votre premier projet. Il ouvre aussi votre feuille de route sur votre ordinateur et vous donne son lien, à ouvrir dans votre navigateur. La page reste disponible tant que la séance est ouverte.
+
+Ensuite, l'outil se souvient de l'endroit où vous en êtes et vous propose la suite. Cinq commandes suffisent :
+
+| Commande | Rôle |
+|---|---|
+| `/setup` | Installer et régler l'outil (première utilisation), ou modifier vos réglages |
+| `/start` | Démarrer, ou reprendre votre projet là où vous l'avez laissé |
+| `/stop` | Arrêter la séance et fermer la feuille de route ; tout est enregistré pour la prochaine fois |
+| `/new-project` | Commencer un nouveau projet |
+| `/switch` | Passer à un autre de vos projets |
+
+Le reste du temps, vous répondez aux questions de l'outil, ou vous écrivez avec vos propres mots, par exemple « montre-moi ma feuille de route ».
