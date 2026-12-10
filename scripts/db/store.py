@@ -12,8 +12,13 @@ Usage (one JSON object on standard input for the commands that need data):
   {...}
   EOF
   python3 scripts/db/store.py show [--project P]
+  python3 scripts/db/store.py activate <project>
 
-Commands: init, show, add-key, add-source, add-value, settle, add-item, update-item,
+init creates projects/<project>/ with its base and the inputs/ folder (the
+user's own documents). activate makes an existing project the active one
+(projects/.active).
+
+Commands: init, show, activate, set-budget, add-key, add-source, add-value, settle, add-item, update-item,
 remove-item, set-module, set-step, add-conclusion, add-task, set-task,
 add-decision, take-decision, add-journal.
 Each prints one JSON object: {"ok": true, ...} or {"ok": false, "error": ...}.
@@ -147,7 +152,7 @@ def init(project, language):
     path = db_path(project)
     if os.path.exists(path):
         raise StoreError(f"project {project} already has a base")
-    os.makedirs(folder, exist_ok=True)
+    os.makedirs(os.path.join(folder, "inputs"), exist_ok=True)
     con = connect(path)
     migrate(con, path)
     t = now()
@@ -490,6 +495,27 @@ def take_decision(con, d):
     return {"id": d["id"]}
 
 
+def set_budget(con, d):
+    """Token budget of the project (R19): a positive integer, or null for none."""
+    if "token_budget" not in d:
+        raise StoreError("missing field: token_budget (a number, or null for no budget)")
+    b = d["token_budget"]
+    if b is not None and (isinstance(b, bool) or not isinstance(b, int) or b <= 0):
+        raise StoreError("token_budget must be a positive whole number, or null")
+    with Tx(con):
+        con.execute("UPDATE project SET token_budget = ? WHERE id = 1", (b,))
+    return {"token_budget": b}
+
+
+def activate(project):
+    """Make an existing project the active one."""
+    if not os.path.isfile(db_path(project)):
+        raise StoreError(f"no base for project {project}")
+    with open(os.path.join(PROJECTS, ".active"), "w", encoding="utf-8") as f:
+        f.write(project + "\n")
+    return {"active": project}
+
+
 def add_journal(con, d):
     need(d, "author", "text")
     with Tx(con):
@@ -539,14 +565,14 @@ COMMANDS = {
     "add-item": add_item, "update-item": update_item, "remove-item": remove_item,
     "set-module": set_module, "set-step": set_step, "add-conclusion": add_conclusion,
     "add-task": add_task, "set-task": set_task, "add-decision": add_decision,
-    "take-decision": take_decision, "add-journal": add_journal,
+    "take-decision": take_decision, "add-journal": add_journal, "set-budget": set_budget,
 }
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description="Only writer of a project base.")
-    p.add_argument("command", choices=["init", "show"] + sorted(COMMANDS))
-    p.add_argument("name", nargs="?", help="project name (init only)")
+    p.add_argument("command", choices=["init", "show", "activate"] + sorted(COMMANDS))
+    p.add_argument("name", nargs="?", help="project name (init and activate only)")
     p.add_argument("--project")
     p.add_argument("--language")
     a = p.parse_args(argv)
@@ -554,6 +580,8 @@ def main(argv=None):
         if a.command == "init":
             init(a.name, a.language).close()
             out = {"project": a.name, "path": os.path.relpath(db_path(a.name), ROOT)}
+        elif a.command == "activate":
+            out = activate(a.name)
         else:
             project = a.project or active_project()
             if not project:

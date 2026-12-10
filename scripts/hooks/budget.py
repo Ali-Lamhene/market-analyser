@@ -12,8 +12,8 @@ The total of each session is kept in projects/<active>/budget.json, so the
 project total adds up all its sessions. A session that switches project is
 counted for each project it touched (known limit).
 
-The budget comes from the line "- **Token budget:** <number>" of state.md.
-"not set" means: count, never warn.
+The budget comes from the project base (project.token_budget, set by
+/new-project through store.py set-budget). Empty means: count, never warn.
 
 Two uses:
 - UserPromptSubmit: adds a warning to the context at 80 % and at 100 %.
@@ -25,7 +25,7 @@ import datetime
 import glob
 import json
 import os
-import re
+import sqlite3
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -75,17 +75,19 @@ def session_usage(transcript):
     return counted, cache_read
 
 
-def read_budget(state_path):
+def read_budget(db_path):
+    """The project's token budget, or None. Read only: never migrates the base."""
+    if not os.path.isfile(db_path):
+        return None
     try:
-        with open(state_path, encoding="utf-8") as f:
-            text = f.read()
-    except OSError:
-        return None
-    found = re.search(r"\*\*Token budget:\*\*\s*([0-9][0-9 ,._]*)", text)
-    if not found:
-        return None
-    digits = re.sub(r"[^0-9]", "", found.group(1))
-    return int(digits) if digits else None
+        con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        try:
+            row = con.execute("SELECT token_budget FROM project WHERE id = 1").fetchone()
+        finally:
+            con.close()
+    except sqlite3.Error:
+        return None  # base not migrated yet (no column), or unreadable
+    return row[0] if row and isinstance(row[0], int) and row[0] > 0 else None
 
 
 def update(data):
@@ -112,7 +114,7 @@ def update(data):
     book["total_tokens"] = total
     with open(path, "w", encoding="utf-8") as f:
         json.dump(book, f, indent=1)
-    return project, total, read_budget(os.path.join(folder, "state.md"))
+    return project, total, read_budget(os.path.join(folder, "project.db"))
 
 
 def fmt(n):
